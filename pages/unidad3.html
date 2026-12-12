@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Portal académico de Informática Forense (Clave E-IFOR-3) - DGUTyP SEP">
+  <title>Unidad III: Casos de Uso y Cloud/IoT | Informática Forense (E-IFOR-3)</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="mobile-header">
+    <span class="badge-clave">E-IFOR-3 // FORENSE</span>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+      MENÚ [≡]
+    </button>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Navegación principal de la asignatura">
+    <div class="sidebar-header">
+      <span class="badge-clave">CLAVE: E-IFOR-3</span>
+      <h2 class="sidebar-title">Informática Forense</h2>
+      <p class="sidebar-subtitle">Ing. en Tecnologías de la Información e Innovación Digital · 8° Cuatrimestre</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Estructura Curricular</div>
+      <ul class="nav-list">
+        
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link">
+            <span class="nav-icon">[00]</span>
+            <span>Programa de Asignatura</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad1.html" class="nav-link">
+            <span class="nav-icon">[U1]</span>
+            <span>Unidad I: Fundamentos y Procesos</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad2.html" class="nav-link">
+            <span class="nav-icon">[U2]</span>
+            <span>Unidad II: Técnicas y Anti-Forense</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad3.html" class="nav-link active" aria-current="page">
+            <span class="nav-icon">[U3]</span>
+            <span>Unidad III: Casos de Uso y Nube/IoT</span>
+          </a>
+        </li>
+    <!--     <li class="nav-item">
+          <a href="../pages/manual-laboratorio.html" class="nav-link">
+            <span class="nav-icon">[LB]</span>
+            <span>Manual de Laboratorio y Peritaje</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/seguridad-despliegue.html" class="nav-link">
+            <span class="nav-icon">[SC]</span>
+            <span>Seguridad y Despliegue GitHub</span>
+          </a>
+        </li> -->
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="security-pill">● CSP STRICT &amp; NO-COOKIES</div>
+      <div>DGUTyP · SEP · Vigencia 2024</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="top-bar">
+      <div class="breadcrumb">root / e-ifor-3 / <span>pages/unidad3.html</span></div>
+      <div class="meta-tags">
+        <span class="tag">75 Horas Totales</span>
+        <span class="tag">4.69 Créditos</span>
+        <span class="tag">ISO/IEC 27037 · RFC 3227</span>
+      </div>
+    </div>
+
+    <main class="content-area">
+      
+<section class="unit-hero">
+  <h1>Unidad III: Casos de Uso y Análisis Forense Multiplataforma, Redes, Cloud e IoT</h1>
+  <p>
+    <strong>Propósito esperado:</strong> El estudiante implementará análisis forense en diferentes plataformas incluyendo Windows, Mac, Linux, redes, la WEB, cómputo en la nube e IoT para minimizar el impacto de los incidentes de seguridad y garantizar la continuidad del negocio (DGUTyP, 2024).
+  </p>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Horas del Saber</div><div class="kpi-value">14 Horas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Horas del Saber Hacer</div><div class="kpi-value">21 Horas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Tiempo Total</div><div class="kpi-value">35 Horas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Evaluación</div><div class="kpi-value">Caso Integral + Rúbrica</div></div>
+  </div>
+</section>
+
+<section class="slides-section" aria-label="Diapositivas de la Unidad III">
+  <div class="slides-toolbar">
+    <div class="slides-title">[SLIDE-DECK] Unidad III — Multiplataforma, Redes, Correo, Cloud e IoT</div>
+    <div class="slide-controls">
+      <button id="prevSlide" class="btn-slide" type="button">◄ Anterior</button>
+      <span id="slideCounter" class="slide-counter">Diapositiva 1 / 5</span>
+      <button id="nextSlide" class="btn-slide" type="button">Siguiente ►</button>
+    </div>
+  </div>
+  <div class="progress-bar-container"><div id="slideProgress" class="progress-bar-fill"></div></div>
+
+  <div class="slide-viewport">
+    <article class="slide active">
+      <div class="slide-header">
+        <h2>Tema 1: Análisis Forense en Windows, Linux y macOS</h2>
+        <span class="slide-num">DIAPOSITIVA 1 / 5</span>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensión</th>
+              <th>Microsoft Windows</th>
+              <th>GNU/Linux</th>
+              <th>Apple macOS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>RAM Volátil</strong></td>
+              <td>FTK Imager CLI, DumpIt, WinPmem</td>
+              <td>Módulo Kernel LiME, fmem</td>
+              <td>OSXpmem</td>
+            </tr>
+            <tr>
+              <td><strong>Conexiones Red</strong></td>
+              <td><code>netstat -ano</code>, <code>Get-NetTCPConnection</code></td>
+              <td><code>ss -tulpn</code>, <code>lsof -i</code></td>
+              <td><code>netstat -anv</code>, <code>lsof -i -P</code></td>
+            </tr>
+            <tr>
+              <td><strong>Artefactos Clave</strong></td>
+              <td>HIVEs (<code>USBSTOR</code>, <code>UserAssist</code>, <code>Run</code>), <code>Security.evtx</code> (4624, 4625, 4672)</td>
+              <td><code>/var/log/auth.log</code>, <code>journalctl</code>, <code>/proc/[PID]</code></td>
+              <td>Unified Logs (<code>log show</code>), APFS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Volatility &amp; Navegadores:</strong> Comandos <code>imageinfo</code>, <code>pslist</code>, <code>pstree</code>, <code>netscan</code>. Bases SQLite en Chrome (<code>History</code>, <code>Cookies</code>) y Firefox (<code>places.sqlite</code>), además de metadatos EXIF/OLE con <strong>ExifTool</strong> y <strong>FOCA</strong>.</p>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 2: Análisis Forense en Redes y Eventos Web</h2>
+        <span class="slide-num">DIAPOSITIVA 2 / 5</span>
+      </div>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>Captura y Correlación SIEM</h3>
+          <ul>
+            <li><strong>Live vs. Postmortem:</strong> Puertos SPAN/Mirroring (Wireshark/tcpdump) vs. archivos <code>.pcap</code> / <code>.pcapng</code>.</li>
+            <li><strong>Correlación Temporal:</strong> Sincronización NTP UTC en Splunk, Elastic SIEM o Wazuh para rastrear <strong>IoCs</strong> (IPs, dominios, hashes).</li>
+          </ul>
+        </div>
+        <div class="slide-box">
+          <h3>Firmas de Ataque en Wireshark</h3>
+          <ul>
+            <li><strong>TCP SYN Flood:</strong> <code>tcp.flags.syn == 1 and tcp.flags.ack == 0</code></li>
+            <li><strong>Escaneo de Puertos:</strong> <code>tcp.flags.syn == 1</code></li>
+            <li><strong>Wi-Fi Deauthentication (802.11):</strong> <code>wlan.fc.type_subtype == 0x000c</code></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 3: Análisis Forense en Correo Electrónico y Redes Sociales</h2>
+        <span class="slide-num">DIAPOSITIVA 3 / 5</span>
+      </div>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>Ecosistema y Cabeceras de Correo</h3>
+          <ul>
+            <li><strong>Arquitectura:</strong> MUA (cliente) → MTA (SMTP puertos 25/587/465) → MDA (POP3/IMAP).</li>
+            <li><strong>Trazabilidad:</strong> Lectura de cabeceras <code>Received:</code> en orden cronológico inverso (de abajo hacia arriba) y validación <strong>SPF, DKIM y DMARC</strong> en archivos <code>.eml</code>, <code>.pst</code>, <code>.mbox</code>.</li>
+          </ul>
+        </div>
+        <div class="slide-box">
+          <h3>Redes Sociales y Cooperación</h3>
+          <ul>
+            <li><strong>Preservación Web:</strong> Descarga de HTML fuente, sellado de tiempo y hash SHA-256 (X1 Social Discovery).</li>
+            <li><strong>Cooperación Internacional:</strong> Convenio de Budapest y <strong>Proyecto SIRIUS (EUROPOL)</strong> para requerimientos legales a proveedores.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 4: Análisis Forense para Cómputo en la Nube (Cloud)</h2>
+        <span class="slide-num">DIAPOSITIVA 4 / 5</span>
+      </div>
+      <p><strong>Desafíos:</strong> Ausencia de acceso físico al hardware, multitenencia (<em>multi-tenancy</em>) y volatilidad de instancias efímeras bajo el <strong>Modelo de Responsabilidad Compartida</strong> (IaaS, PaaS, SaaS).</p>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>AWS</h3>
+          <p>Registros con <strong>AWS CloudTrail</strong>, tráfico en <strong>VPC Flow Logs</strong> y adquisición mediante <em>Snapshots</em> de volúmenes EBS montados en solo lectura.</p>
+        </div>
+        <div class="slide-box">
+          <h3>Microsoft Azure</h3>
+          <p><strong>Azure Activity Logs</strong>, <strong>NSG Flow Logs</strong> y exportación forense de discos virtuales VHD hacia Blob Storage inmutable.</p>
+        </div>
+        <div class="slide-box">
+          <h3>Google Cloud (GCP)</h3>
+          <p><strong>Cloud Audit Logs</strong>, VPC Flow Logs y clonación de discos persistentes hacia proyectos forenses aislados.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 5: Análisis Forense en Internet de las Cosas (IoT)</h2>
+        <span class="slide-num">DIAPOSITIVA 5 / 5</span>
+      </div>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>Arquitectura IoT de 3 Capas</h3>
+          <ul>
+            <li><strong>1. Capa de Percepción:</strong> Sensores, microcontroladores y almacenamiento embebido.</li>
+            <li><strong>2. Capa de Red/Gateway:</strong> Protocolos Zigbee, BLE, LoRaWAN, MQTT.</li>
+            <li><strong>3. Capa de Aplicación/Nube:</strong> APIs móviles y backends de telemetría.</li>
+          </ul>
+        </div>
+        <div class="slide-box">
+          <h3>Extracción Hardware y Firmware</h3>
+          <ul>
+            <li><strong>Interfaces UART / JTAG:</strong> Conexión directa en placa PCB para consola serie o depuración.</li>
+            <li><strong>Técnica Chip-Off:</strong> Desoldado de memoria flash (BGA/TSOP) para lectura directa.</li>
+            <li><strong>Firmware:</strong> Desempaquetado con <strong>Binwalk</strong> (SquashFS/UBIFS).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="media-section">
+  <h2>Videografía de Apoyo — Unidad III</h2>
+  <p>Recurso audiovisual de consulta para análisis forense de sistemas, redes e incidentes complejos.</p>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/Thadn0qPbMQ"
+          title="Análisis Forense Multiplataforma y Casos de Uso"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-info">
+        <h3>Investigación Forense en Escenarios Tecnológicos</h3>
+        <p>Integración metodológica de evidencias volátiles, de red y artefactos de sistema.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bottom-triad-header">
+  <h2>[ACTIVIDADES DE APRENDIZAJE Y EVALUACIÓN — UNIDAD III]</h2>
+</div>
+
+<section class="triad-grid">
+  <article class="triad-col col-clase">
+    <div class="triad-header">
+      <span class="triad-badge">01 // EN AULA</span>
+      <h3>Actividades de Clase</h3>
+    </div>
+    <div class="triad-body">
+      <h4>Taller: "Fintech Security MX"</h4>
+      <ul>
+        <li><strong>Paso 1 (Volátil):</strong> Captura de RAM con <code>ftkimager.exe --capture-memory</code> y sockets con <code>netstat -ano</code>.</li>
+        <li><strong>Paso 2 (Volatility):</strong> Ejecución de <code>pslist</code> y <code>netscan</code> para vincular PID con IP externa anómala.</li>
+        <li><strong>Paso 3 (Red):</strong> Filtrado del paquete <code>.pcap</code> en Wireshark por la IP sospechosa.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="triad-col col-practica">
+    <div class="triad-header">
+      <span class="triad-badge">02 // LABORATORIO</span>
+      <h3>Actividades de Práctica</h3>
+    </div>
+    <div class="triad-body">
+      <h4>Proyecto Integrador: <code>evidencia_caso_nube.tar.gz</code></h4>
+      <ol>
+        <li>Inspeccionar logs de Apache/Nginx en el volcado <code>.dd</code> para ubicar IP externa y hora de intrusión.</li>
+        <li>Consultar SQLite <code>History</code> de Chrome con conversión de marcas WebKit (<code>/1000000-11644473600</code>).</li>
+        <li>Extraer sentencias ejecutadas desde el archivo <code>.pcap</code> y redactar Timeline pericial.</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="triad-col col-examen">
+    <div class="triad-header">
+      <span class="triad-badge">03 // EXAMEN UNIDAD III</span>
+      <h3>Evaluación de Casos</h3>
+    </div>
+    <div class="triad-body">
+      <form id="unitQuizForm">
+        <div class="quiz-item" data-answer="b">
+          <div class="quiz-question">1. ¿Qué filtro de Wireshark detecta tramas de desautenticación Wi-Fi (802.11)?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> tcp.flags.syn == 1 and tcp.flags.ack == 0</label>
+            <label><input type="radio" name="q1" value="b"> wlan.fc.type_subtype == 0x000c</label>
+            <label><input type="radio" name="q1" value="c"> dns.flags.response == 0</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="a">
+          <div class="quiz-question">2. En cabeceras de correo electrónico, ¿qué etiqueta indica el primer nodo MTA de origen?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> La etiqueta Received: ubicada más abajo (orden cronológico inverso)</label>
+            <label><input type="radio" name="q2" value="b"> El campo From: visible en el cliente de correo</label>
+            <label><input type="radio" name="q2" value="c"> El encabezado Subject: codificado en Base64</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="c">
+          <div class="quiz-question">3. ¿Qué herramienta se utiliza para desempaquetar imágenes de firmware IoT?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> RegRipper</label>
+            <label><input type="radio" name="q3" value="b"> ExifTool</label>
+            <label><input type="radio" name="q3" value="c"> Binwalk</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-eval">Calificar Unidad III</button>
+        <div id="quizResult" class="quiz-result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </article>
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+      Asignatura: Informática Forense (Clave E-IFOR-3) — Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP).
+      Entorno estático endurecido contra XSS, Clickjacking y fugas de metadatos.
+    </footer>
+  </div>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

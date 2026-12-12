@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roles, Código de Ética, Estándares y Legislación Forense | Informática Forense (E-IFOR-3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰ MENÚ</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-header">
+      <span class="brand-badge">CLAVE: E-IFOR-3 · 8° CUAT.</span>
+      <div class="brand-title">INFORMÁTICA FORENSE</div>
+      <div class="brand-subtitle">Ing. en Tecnologías de la Información e Innovación Digital (DGUTyP)</div>
+    </div>
+    <nav class="nav-section">
+      <div class="nav-group-title">PROGRAMA DE ASIGNATURA</div>
+<a href="index.html" class="nav-link ">[00] Encuadre y Programa</a>
+<div class="nav-group-title">UNIDAD I · FUNDAMENTOS Y PROCESOS</div>
+<a href="u1-fundamentos.html" class="nav-link ">[1.1] Concepto y Cibercrímenes</a>
+<a href="u1-roles-leyes.html" class="nav-link active">[1.2] Roles, Ética y Legislación</a>
+<a href="u1-fases-peritaje.html" class="nav-link ">[1.3] Fases y Peritaje Informático</a>
+<div class="nav-group-title">UNIDAD II · TÉCNICAS Y ANTI-FORENSE</div>
+<a href="u2-almacenamiento.html" class="nav-link ">[2.1] Almacenamiento y Archivos</a>
+<a href="u2-adquisicion.html" class="nav-link ">[2.2] Adquisición e Imagenología</a>
+<a href="u2-antiforense.html" class="nav-link ">[2.3] Contramedidas Anti-Forenses</a>
+<div class="nav-group-title">UNIDAD III · CASOS DE USO AVANZADOS</div>
+<a href="u3-sistemas.html" class="nav-link ">[3.1] Forense en Win, Linux y Mac</a>
+<a href="u3-redes-mail.html" class="nav-link ">[3.2] Redes, Web, Mail y Social</a>
+<a href="u3-cloud-iot.html" class="nav-link ">[3.3] Cloud Forensics e IoT</a>
+<div class="nav-group-title">RECURSOS Y BIBLIOGRAFÍA</div>
+<a href="herramientas-apa.html" class="nav-link ">[04] Herramientas y APA 7ª Ed.</a>
+
+    </nav>
+    <div class="sidebar-footer">
+      <div><span class="status-dot"></span>ISO/IEC 27037 · CNPP Art. 227</div>
+      <div style="margin-top:4px;">75 Horas Totales · 4.69 Créditos</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="top-bar">
+      <div class="breadcrumb">LABORATORIO FORENSE // <span>UNIDAD I // 1.2 ROLES, ÉTICA Y LEGISLACIÓN FORENSE</span></div>
+      <div class="meta-pills">
+        <span class="pill cyan">DGUTyP 2024</span>
+        <span class="pill">Saber: 30h | Saber Hacer: 45h</span>
+        <span class="pill">Modalidad Escolarizada</span>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <section class="page-hero">
+        <span class="hero-tag">UNIDAD I · FUNDAMENTOS Y PROCESOS DE CÓMPUTO FORENSE</span>
+        <h1>Roles, Código de Ética, Estándares y Legislación Forense</h1>
+        <p>Diferenciación operativa entre el Primer Responsable (DEFR) y el Especialista (DES) bajo ISO/IEC 27037, ética pericial, estándares internacionales (RFC 3227, NIST, UNE) y marco jurídico mexicano.</p>
+      </section>
+
+      <section class="slides-container" aria-label="Presentación en Diapositivas">
+        <div class="slides-toolbar">
+          <div class="slides-title-bar">▣ DIAPOSITIVAS DEL TEMA: Roles ISO/IEC 27037 y Marco Legal Mexicano</div>
+          <div class="slides-controls">
+            <button class="slide-btn" id="prevSlide" onclick="changeSlide(-1)">◀ Anterior</button>
+            <span class="slide-counter" id="slideCounter">1 / 1</span>
+            <button class="slide-btn" id="nextSlide" onclick="changeSlide(1)">Siguiente ▶</button>
+          </div>
+        </div>
+        <div class="slide-viewport" id="slideViewport">
+          
+<div class="slide active">
+  <div class="slide-header">
+    <h2>Roles Formales según la Norma ISO/IEC 27037:2012</h2>
+    <span class="slide-number">DIAPOSITIVA 01 / 04</span>
+  </div>
+  <p>La norma internacional <strong>ISO/IEC 27037:2012</strong> establece la división operativa de responsabilidades para garantizar la cadena de custodia desde la escena del incidente hasta el laboratorio:</p>
+  <div class="grid-2">
+    <div class="tech-card" style="border-left: 3px solid var(--accent-cyan);">
+      <h4>DEFR · Digital Evidence First Responder</h4>
+      <p><strong>Primer Responsable de Evidencia Digital:</strong></p>
+      <ul>
+        <li>Atención inicial y aseguramiento físico en la escena del incidente.</li>
+        <li>Triaje, fijación fotográfica, recolección y embalaje antiestático.</li>
+        <li>Sellado criptográfico con funciones hash y apertura formal del registro de <strong>Cadena de Custodia</strong>.</li>
+      </ul>
+    </div>
+    <div class="tech-card" style="border-left: 3px solid var(--accent-emerald);">
+      <h4>DES · Digital Evidence Specialist</h4>
+      <p><strong>Especialista en Evidencia Digital:</strong></p>
+      <ul>
+        <li>Analista senior con competencias avanzadas en laboratorio forense.</li>
+        <li>Procesamiento de imágenes bit a bit, <em>file carving</em> y análisis de sistemas de archivos.</li>
+        <li>Interpretación técnica de artefactos e integración del <strong>Dictamen Pericial</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Código de Ética y Responsabilidades del Perito (HB171-2003)</h2>
+    <span class="slide-number">DIAPOSITIVA 02 / 04</span>
+  </div>
+  <div class="grid-4">
+    <div class="tech-card">
+      <h4>Objetividad e Imparcialidad</h4>
+      <p>Analizar los datos basándose estrictamente en la verdad técnica, sin omitir ni sesgar hallazgos a favor de alguna parte.</p>
+    </div>
+    <div class="tech-card">
+      <h4>Rigor Científico</h4>
+      <p>Aplicar procedimientos repetibles y herramientas validadas internacionalmente (NIST CFTT).</p>
+    </div>
+    <div class="tech-card">
+      <h4>Confidencialidad</h4>
+      <p>Proteger el secreto profesional sobre la información corporativa o privacidad personal inspeccionada.</p>
+    </div>
+    <div class="tech-card">
+      <h4>Custodia Ininterrumpida</h4>
+      <p>Documentar minuciosamente cada traspaso, traslado o almacenamiento de los indicios digitales.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Estándares Internacionales y Guías Técnicas</h2>
+    <span class="slide-number">DIAPOSITIVA 03 / 04</span>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Norma / Estándar</th>
+          <th>Alcance y Aplicación Forense</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ISO/IEC 27037:2012</strong></td>
+          <td>Directrices internacionales para identificación, recolección, adquisición y preservación de evidencia digital.</td>
+        </tr>
+        <tr>
+          <td><strong>ISO/IEC 27042:2015</strong></td>
+          <td>Directrices para el análisis e interpretación de datos e incidentes informáticos.</td>
+        </tr>
+        <tr>
+          <td><strong>RFC 3227 (BCP 55)</strong></td>
+          <td>Mejores prácticas para la recolección, <strong>orden de volatilidad</strong> y almacenamiento de evidencia digital.</td>
+        </tr>
+        <tr>
+          <td><strong>NIST SP 800-86 / CFTT</strong></td>
+          <td>Integración de técnicas forenses en respuesta a incidentes y validación de herramientas forenses.</td>
+        </tr>
+        <tr>
+          <td><strong>Familia UNE (España)</strong></td>
+          <td>UNE 71505 (Gestión de evidencias), UNE 71506 (Metodología forense) y <strong>UNE 197010</strong> (Dictámenes en TIC).</td>
+        </tr>
+        <tr>
+          <td><strong>Convenio de Budapest / SIRIUS</strong></td>
+          <td>Cooperación judicial internacional contra ciberdelitos, puntos 24/7 y solicitudes transfronterizas en la nube (EUROPOL).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Marco Legal y Normativo en México</h2>
+    <span class="slide-number">DIAPOSITIVA 04 / 04</span>
+  </div>
+  <ul>
+    <li><strong>Código Nacional de Procedimientos Penales (CNPP) - Arts. 227 y 228:</strong> Definen y regulan el procedimiento de <em>Cadena de Custodia</em>, estableciendo responsabilidad penal y administrativa para quienes recolecten, embalen o analicen indicios digitales.</li>
+    <li><strong>CNPP - Artículo 368:</strong> Fundamenta la procedencia de la prueba pericial cuando se requieran conocimientos especiales en una ciencia, arte o técnica (informática forense).</li>
+    <li><strong>Código Penal Federal (CPF) - Arts. 211 bis 1 al 211 bis 7:</strong> Tipifica y sanciona el acceso ilícito a sistemas informáticos, así como la copia, modificación o destrucción no autorizada de datos protegidos.</li>
+    <li><strong>Ley de Firma Electrónica Avanzada (LFEA) y LFPDPPP:</strong> Otorgan equivalencia funcional y atribución jurídica a mensajes de datos y exigen resguardo de datos personales.</li>
+    <li><strong>Autoridad Nacional (CERT-MX):</strong> Dirección General de Ciberseguridad de la Guardia Nacional para prevención, atención de incidentes e investigación técnico-forense.</li>
+  </ul>
+</div>
+
+        </div>
+        <div class="slide-dots" id="slideDots"></div>
+      </section>
+
+      <section class="video-section">
+        <div class="section-heading">▶ Videografía de Apoyo y Demostraciones Forenses (YouTube)</div>
+        <p class="section-sub">Material audiovisual integrado conforme al programa de estudios para reforzar procedimientos técnicos y periciales.</p>
+        <div class="video-grid">
+          
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/Thadn0qPbMQ" title="Cadena de Custodia y Roles Forenses" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Roles DEFR/DES y Cadena de Custodia en Informática Forense</h4>
+      <p>Aplicación de directrices internacionales ISO/IEC 27037 y estándares probatorios en la investigación.</p>
+    </div>
+    <a class="yt-external" href="https://youtu.be/Thadn0qPbMQ?si=gJIwHDzEzH5fhzlI" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/7m4oN0S1l1g" title="Testimonio Pericial en Juicio Oral" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Cadena de Custodia y Peritaje en el Sistema Penal Acusatorio</h4>
+      <p>Análisis práctico sobre la admisibilidad de la prueba digital conforme al CNPP y defensa del testigo experto.</p>
+    </div>
+    <a class="yt-external" href="https://www.youtube.com/watch?v=7m4oN0S1l1g" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="bottom-tri-section">
+        <div class="tri-header">
+          <h2>⚡ Evaluación y Transferencia del Aprendizaje</h2>
+        </div>
+        <div class="tri-grid">
+          <article class="tri-card clase">
+            <div>
+              <span class="tri-badge">01 · Actividades de Clase (Aula)</span>
+              
+<h3>Análisis Jurídico: CNPP y Código Penal Federal</h3>
+<p>Lectura comentada de los <strong>Artículos 227, 228 y 368 del CNPP</strong> y los <strong>Artículos 211 bis 1-7 del CPF</strong>:</p>
+<ul>
+  <li>Identificar las causas legales de ruptura de la cadena de custodia en medios digitales.</li>
+  <li>Debate sobre dilemas éticos del perito bajo el manual HB171-2003 frente a presiones externas.</li>
+</ul>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Estudio de Caso</span>
+              <span>Dimensión Conceptual</span>
+            </div>
+          </article>
+
+          <article class="tri-card practica">
+            <div>
+              <span class="tri-badge">02 · Actividades de Práctica (Lab)</span>
+              
+<h3>Lab 1.2: Formato Oficial de Cadena de Custodia</h3>
+<p>Elaborar y diligenciar el registro de trazabilidad para el traspaso de evidencia entre un <strong>DEFR</strong> y un <strong>DES</strong>:</p>
+<ol>
+  <li>Documentar número de serie, marca, modelo y capacidad de un medio USB/HDD incautado.</li>
+  <li>Registrar fecha/hora UTC, fijación fotográfica, sello antiestático y suma hash SHA-256.</li>
+  <li>Simular la entrega-recepción en laboratorio verificando coincidencia de sellos.</li>
+</ol>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Rúbrica / Cotejo</span>
+              <span>Saber Hacer</span>
+            </div>
+          </article>
+
+          <article class="tri-card examen">
+            <div>
+              <span class="tri-badge">03 · Examen y Autoevaluación</span>
+              
+<h3>Evaluación Rápida: Roles y Legislación</h3>
+<div class="quiz-item">
+  <div class="quiz-q">1. Según ISO/IEC 27037, ¿quién realiza el triaje en escena y abre la Cadena de Custodia?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u12_1" value="a"> DEFR (Digital Evidence First Responder)</label>
+    <label><input type="radio" name="q_u12_1" value="b"> DES (Digital Evidence Specialist)</label>
+  </div>
+</div>
+<div class="quiz-item">
+  <div class="quiz-q">2. ¿Qué artículos del CNPP en México regulan específicamente la Cadena de Custodia?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u12_2" value="a"> Artículos 211 bis 1 al 211 bis 7</label>
+    <label><input type="radio" name="q_u12_2" value="b"> Artículos 227 y 228</label>
+  </div>
+</div>
+<button class="quiz-btn" onclick="evaluateQuiz(this, ['a', 'b'])">Calificar Tema 1.2</button>
+<div class="quiz-result"></div>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Validación de Competencia</span>
+              <span>DGUTyP E-IFOR-3</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>Programa Educativo:</strong> Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital · Clave E-IFOR-3</div>
+      <div>Vigente a partir de Septiembre de 2024 · Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP)</div>
+    </footer>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('slideDots');
+    const counterEl = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    function initSlides() {
+      if (!slides.length) return;
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Ir a diapositiva ' + (idx + 1));
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+      updateSlideUI();
+    }
+
+    function changeSlide(dir) {
+      goToSlide(currentSlide + dir);
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      updateSlideUI();
+    }
+
+    function updateSlideUI() {
+      counterEl.textContent = (currentSlide + 1) + ' / ' + slides.length;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function evaluateQuiz(btn, correctAnswers) {
+      const card = btn.closest('.tri-card');
+      const questions = card.querySelectorAll('.quiz-item');
+      let score = 0;
+      questions.forEach((q, idx) => {
+        const selected = q.querySelector('input[type="radio"]:checked');
+        if (selected && selected.value === correctAnswers[idx]) {
+          score++;
+          q.style.borderColor = '#10b981';
+        } else {
+          q.style.borderColor = '#ef4444';
+        }
+      });
+      const res = card.querySelector('.quiz-result');
+      res.textContent = `Resultado: ${score} de ${questions.length} reactivos correctos (${Math.round((score/questions.length)*100)}%).`;
+    }
+
+    initSlides();
+  </script>
+</body>
+</html>

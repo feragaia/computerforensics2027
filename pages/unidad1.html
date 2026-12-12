@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Portal académico de Informática Forense (Clave E-IFOR-3) - DGUTyP SEP">
+  <title>Unidad I: Fundamentos y Procesos | Informática Forense (E-IFOR-3)</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="mobile-header">
+    <span class="badge-clave">E-IFOR-3 // FORENSE</span>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+      MENÚ [≡]
+    </button>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Navegación principal de la asignatura">
+    <div class="sidebar-header">
+      <span class="badge-clave">CLAVE: E-IFOR-3</span>
+      <h2 class="sidebar-title">Informática Forense</h2>
+      <p class="sidebar-subtitle">Ing. en Tecnologías de la Información e Innovación Digital · 8° Cuatrimestre</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Estructura Curricular</div>
+      <ul class="nav-list">
+        
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link">
+            <span class="nav-icon">[00]</span>
+            <span>Programa de Asignatura</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad1.html" class="nav-link active" aria-current="page">
+            <span class="nav-icon">[U1]</span>
+            <span>Unidad I: Fundamentos y Procesos</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad2.html" class="nav-link">
+            <span class="nav-icon">[U2]</span>
+            <span>Unidad II: Técnicas y Anti-Forense</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad3.html" class="nav-link">
+            <span class="nav-icon">[U3]</span>
+            <span>Unidad III: Casos de Uso y Nube/IoT</span>
+          </a>
+        </li>
+    <!--     <li class="nav-item">
+          <a href="../pages/manual-laboratorio.html" class="nav-link">
+            <span class="nav-icon">[LB]</span>
+            <span>Manual de Laboratorio y Peritaje</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/seguridad-despliegue.html" class="nav-link">
+            <span class="nav-icon">[SC]</span>
+            <span>Seguridad y Despliegue GitHub</span>
+          </a>
+        </li> -->
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="security-pill">● CSP STRICT &amp; NO-COOKIES</div>
+      <div>DGUTyP · SEP · Vigencia 2024</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="top-bar">
+      <div class="breadcrumb">root / e-ifor-3 / <span>pages/unidad1.html</span></div>
+      <div class="meta-tags">
+        <span class="tag">75 Horas Totales</span>
+        <span class="tag">4.69 Créditos</span>
+        <span class="tag">ISO/IEC 27037 · RFC 3227</span>
+      </div>
+    </div>
+
+    <main class="content-area">
+      
+<section class="unit-hero">
+  <h1>Unidad I: Fundamentos y Procesos de Cómputo Forense</h1>
+  <p>
+    <strong>Propósito esperado:</strong> El estudiante identificará los fundamentos y procesos en el área de informática forense para responder a incidentes de seguridad mediante las fases del cómputo forense y presentar un peritaje informático (DGUTyP, 2024).
+  </p>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Horas del Saber</div><div class="kpi-value">8 Horas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Horas del Saber Hacer</div><div class="kpi-value">12 Horas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Tiempo Total</div><div class="kpi-value">20 Horas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Evaluación</div><div class="kpi-value">Caso + Lista de Cotejo</div></div>
+  </div>
+</section>
+
+<section class="slides-section" aria-label="Diapositivas de la Unidad I">
+  <div class="slides-toolbar">
+    <div class="slides-title">[SLIDE-DECK] Unidad I — Temario Completo en Diapositivas</div>
+    <div class="slide-controls">
+      <button id="prevSlide" class="btn-slide" type="button">◄ Anterior</button>
+      <span id="slideCounter" class="slide-counter">Diapositiva 1 / 6</span>
+      <button id="nextSlide" class="btn-slide" type="button">Siguiente ►</button>
+    </div>
+  </div>
+  <div class="progress-bar-container"><div id="slideProgress" class="progress-bar-fill"></div></div>
+
+  <div class="slide-viewport">
+    <article class="slide active">
+      <div class="slide-header">
+        <h2>Tema 1.1: Concepto de Cómputo Forense y Principios Fundamentales</h2>
+        <span class="slide-num">DIAPOSITIVA 1 / 6</span>
+      </div>
+      <p>La <strong>informática forense</strong> (<em>digital forensics / computer forensics</em>) es la disciplina de las ciencias forenses que aplica conocimientos técnicos y metodológicos de las ciencias computacionales para auxiliar a la administración de justicia mediante la identificación, preservación, extracción, análisis, interpretación, documentación y presentación de evidencia digital bajo el <strong>método científico</strong>.</p>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>Pilares de Seguridad (ISO/IEC 27000)</h3>
+          <ul>
+            <li><strong>Confidencialidad:</strong> Información accesible solo a personas o procesos autorizados.</li>
+            <li><strong>Integridad:</strong> Exactitud y completitud de los datos, acreditada mediante funciones hash.</li>
+            <li><strong>Disponibilidad:</strong> Acceso oportuno a sistemas y datos autorizados.</li>
+            <li><strong>No Repudio:</strong> Prueba fehaciente del origen o recepción de un evento o mensaje de datos.</li>
+          </ul>
+        </div>
+        <div class="slide-box">
+          <h3>Garantía Procesal</h3>
+          <p>Todo análisis pericial debe ser <strong>comprobable, verificable y repetible</strong> por cualquier tercer perito independiente en contexto judicial.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 1.2: Tipos de Cibercrímenes y Procedimientos de Respuesta</h2>
+        <span class="slide-num">DIAPOSITIVA 2 / 6</span>
+      </div>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>Clasificación de Cibercrímenes</h3>
+          <ul>
+            <li><strong>Escaneo y Footprinting:</strong> Búsqueda automatizada de puertos abiertos y servicios.</li>
+            <li><strong>Penetración y Exploits:</strong> Explotación activa y escalamiento de privilegios.</li>
+            <li><strong>Backdoors y Rootkits:</strong> Persistencia remota y ocultamiento de procesos a nivel Kernel.</li>
+            <li><strong>Log Wiping:</strong> Borrado o alteración deliberada de registros de auditoría.</li>
+            <li><strong>DoS/DDoS y Ransomware:</strong> Interrupción de servicio o secuestro criptográfico de activos.</li>
+          </ul>
+        </div>
+        <div class="slide-box">
+          <h3>Respuesta a Incidentes (PADF, 2021)</h3>
+          <ul>
+            <li><strong>1. Reporte Inmediato:</strong> Notificación inicial a directivos y administradores de red.</li>
+            <li><strong>2. Reportes Adicionales:</strong> Evaluación de impacto y notificación a titulares afectados.</li>
+            <li><strong>3. Compartición de IoCs:</strong> Distribución a CSIRT/CERT para efecto vacuna institucional.</li>
+            <li><strong>4. Contención en Caliente:</strong> Aislamiento de red sin apagar equipos para preservar RAM.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 1.3: Evidencia Digital — Características Técnicas y Legales</h2>
+        <span class="slide-num">DIAPOSITIVA 3 / 6</span>
+      </div>
+      <div class="ascii-diagram">                       +-------------------+
+                       | Evidencia Digital |
+                       +---------+---------+
+                                 |
+        +------------------------+------------------------+
+        |                                                 |
+  [Características Técnicas]                   [Características Legales]
+  • Volátil (Memoria RAM/Red)                  • Admisible (Cumple la norma)
+  • Anónima (Origen indirecto)                 • Auténtica (Cadena de custodia)
+  • Duplicable (Imágenes bit a bit)            • Completa (Historia integral)
+  • Alterable (Sensible a cambios)             • Auditabilidad y Repetibilidad
+  • Eliminable (Frágil ante el medio)          • Reproducibilidad y Suficiencia</div>
+      <p><strong>Fuentes de evidencia:</strong> Volátiles (RAM, volcados de Kernel, conexiones TCP/UDP, caché ARP) y No Volátiles (HDD, SSD, USB, Registry, historiales web, logs, metadatos EXIF y capturas <code>.pcap</code>). En SSD, las rutinas TRIM/Garbage Collection alteran sectores al energizarse, exigiendo clonado inmediato.</p>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 2: Roles (ISO/IEC 27037) y Código de Ética (HB171-2003)</h2>
+        <span class="slide-num">DIAPOSITIVA 4 / 6</span>
+      </div>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>DEFR (Digital Evidence First Responder)</h3>
+          <p>Primer Responsable de Evidencia Digital. Actúa en escena: triaje inicial, aseguramiento físico, fijación fotográfica, recolección, sellado con hash MD5/SHA-256 y apertura formal de la <strong>Cadena de Custodia</strong>.</p>
+        </div>
+        <div class="slide-box">
+          <h3>DES (Digital Evidence Specialist)</h3>
+          <p>Especialista en Evidencia Digital. Procesa imágenes bit a bit en laboratorio, ejecuta <em>file carving</em>, reconstruye líneas de tiempo e integra conclusiones técnicas en el dictamen pericial.</p>
+        </div>
+        <div class="slide-box">
+          <h3>Código de Ética del Perito</h3>
+          <ul>
+            <li>Objetividad e imparcialidad absoluta.</li>
+            <li>Rigor científico y herramientas validadas (NIST CFTT).</li>
+            <li>Confidencialidad y custodia ininterrumpida.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 3: Estándares Internacionales y Legislación en México</h2>
+        <span class="slide-num">DIAPOSITIVA 5 / 6</span>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Norma / Ley</th>
+              <th>Ámbito</th>
+              <th>Aplicación Forense Directa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ISO/IEC 27037 &amp; 27042</strong></td>
+              <td>Internacional</td>
+              <td>Identificación, recolección, preservación (27037) y análisis/interpretación (27042).</td>
+            </tr>
+            <tr>
+              <td><strong>RFC 3227 / NIST SP 800-86</strong></td>
+              <td>Internacional</td>
+              <td>Orden de volatilidad, almacenamiento e integración forense en respuesta a incidentes.</td>
+            </tr>
+            <tr>
+              <td><strong>Convenio de Budapest / SIRIUS</strong></td>
+              <td>Internacional</td>
+              <td>Tipificación de ciberdelitos, red 24/7 y solicitudes de evidencia nube (EUROPOL).</td>
+            </tr>
+            <tr>
+              <td><strong>CNPP (Arts. 227, 228, 368)</strong></td>
+              <td>México</td>
+              <td>Regula Cadena de Custodia, responsabilidad penal de custodios y prueba pericial.</td>
+            </tr>
+            <tr>
+              <td><strong>CPF (Arts. 211 bis 1-7) &amp; LFEA</strong></td>
+              <td>México</td>
+              <td>Sanciona acceso ilícito/alteración de sistemas y otorga validez al mensaje de datos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 4 y 5: Las 4 Fases del Proceso y Peritaje Informático</h2>
+        <span class="slide-num">DIAPOSITIVA 6 / 6</span>
+      </div>
+      <div class="ascii-diagram">+---------------------+     +--------------------------+     +-----------------------+     +--------------------------+
+| 1. Primera          | --> | 2. Fase de               | --> | 3. Fase de            | --> | 4. Fase de               |
+|    Respuesta        |     |    Pre-investigación     |     |    Investigación      |     |    Post-investigación    |
+| (Triaje y Aislamiento)|   | (Alistamiento Técnico)   |     | (Adquisición y Análisis)|   | (Dictamen y Cierre)      |
++---------------------+     +--------------------------+     +-----------------------+     +--------------------------+</div>
+      <ul>
+        <li><strong>Publicación del Peritaje (UNE 197010 / ISO 27042):</strong> Consolidación del expediente (actas, fotos, hashes) → Estructuración técnica (objeto, instrumental calibrado, operaciones, resultados) → Verificación de reproducibilidad → Firma autógrafa o electrónica (LFEA) → Ratificación oral en audiencia judicial.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="media-section">
+  <h2>Videografía de Apoyo — Unidad I</h2>
+  <p>Recurso audiovisual oficial de referencia sobre fundamentos, cadena de custodia y proceso pericial.</p>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/Thadn0qPbMQ"
+          title="Fundamentos de Cómputo Forense - Unidad I"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-info">
+        <h3>Fundamentos y Procesos del Cómputo Forense</h3>
+        <p>Explicación conceptual, roles periciales, cadena de custodia y fases metodológicas de investigación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bottom-triad-header">
+  <h2>[ACTIVIDADES DE APRENDIZAJE Y EVALUACIÓN — UNIDAD I]</h2>
+</div>
+
+<section class="triad-grid">
+  <article class="triad-col col-clase">
+    <div class="triad-header">
+      <span class="triad-badge">01 // EN AULA</span>
+      <h3>Actividades de Clase</h3>
+    </div>
+    <div class="triad-body">
+      <h4>Caso: Fuga en "Finanzas Globales S.A."</h4>
+      <p>El equipo con Windows 10 del Gerente de Operaciones fue apagado abruptamente tras detectarse fuga de datos, quedando conectada una USB Kingston de 16 GB.</p>
+      <ul>
+        <li><strong>Actividad 1:</strong> Redactar el Formulario oficial de Cadena de Custodia delimitando las acciones del DEFR y del DES (ISO/IEC 27037).</li>
+        <li><strong>Actividad 2:</strong> Mapear en tabla las 4 fases de investigación frente a las secciones obligatorias del Dictamen Pericial (UNE 197010).</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="triad-col col-practica">
+    <div class="triad-header">
+      <span class="triad-badge">02 // LABORATORIO</span>
+      <h3>Actividades de Práctica</h3>
+    </div>
+    <div class="triad-body">
+      <h4>Adquisición, Hash y Carving en USB</h4>
+      <ol>
+        <li>Conectar medio mediante bloqueador de escritura y crear imagen RAW con <code>dcfldd</code> y hash SHA-256.</li>
+        <li>Alterar 1 byte en una copia de prueba y demostrar la ruptura de integridad mediante <code>sha256sum</code>.</li>
+        <li>Recuperar archivos PDF borrados con <code>foremost</code>.</li>
+      </ol>
+      <h4>Trabajo Autónomo</h4>
+      <p>Analizar <code>servidor_comprometido.E01</code> (defacement Apache), recuperar <code>access.log</code> del espacio no asignado y redactar el peritaje formal.</p>
+    </div>
+  </article>
+
+  <article class="triad-col col-examen">
+    <div class="triad-header">
+      <span class="triad-badge">03 // EXAMEN UNIDAD I</span>
+      <h3>Evaluación de Conocimientos</h3>
+    </div>
+    <div class="triad-body">
+      <form id="unitQuizForm">
+        <div class="quiz-item" data-answer="b">
+          <div class="quiz-question">1. ¿Por qué es obligatorio un Write Blocker antes de adquirir un disco?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> Para acelerar la transferencia USB 3.0</label>
+            <label><input type="radio" name="q1" value="b"> Evita que el SO modifique metadatos (ATime) o escriba archivos temporales</label>
+            <label><input type="radio" name="q1" value="c"> Para cifrar automáticamente la imagen E01</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="a">
+          <div class="quiz-question">2. Si el SHA-256 de la imagen .dd difiere por 1 carácter del disco origen:</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> Hay corrupción de datos; se invalida la copia y debe repetirse la adquisición</label>
+            <label><input type="radio" name="q2" value="b"> Es aceptable si la diferencia es menor al 1%</label>
+            <label><input type="radio" name="q2" value="c"> Se corrige editando manualmente el archivo hashlog</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="c">
+          <div class="quiz-question">3. ¿Qué permite el File Carving cuando la tabla MFT fue formateada?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> Restaurar el registro de Windows desde la nube</label>
+            <label><input type="radio" name="q3" value="b"> Desactivar el comando TRIM en memorias RAM</label>
+            <label><input type="radio" name="q3" value="c"> Reconstruir archivos buscando cabeceras y pies (Magic Numbers) en sectores crudos</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-eval">Calificar Unidad I</button>
+        <div id="quizResult" class="quiz-result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </article>
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+      Asignatura: Informática Forense (Clave E-IFOR-3) — Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP).
+      Entorno estático endurecido contra XSS, Clickjacking y fugas de metadatos.
+    </footer>
+  </div>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

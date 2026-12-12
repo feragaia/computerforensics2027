@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Portal académico de Informática Forense (Clave E-IFOR-3) - DGUTyP SEP">
+  <title>Programa de Asignatura | Informática Forense (E-IFOR-3)</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="mobile-header">
+    <span class="badge-clave">E-IFOR-3 // FORENSE</span>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+      MENÚ [≡]
+    </button>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Navegación principal de la asignatura">
+    <div class="sidebar-header">
+      <span class="badge-clave">CLAVE: E-IFOR-3</span>
+      <h2 class="sidebar-title">Informática Forense</h2>
+      <p class="sidebar-subtitle">Ing. en Tecnologías de la Información e Innovación Digital · 8° Cuatrimestre</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Estructura Curricular</div>
+      <ul class="nav-list">
+        
+        <li class="nav-item">
+          <a href="index.html" class="nav-link active" aria-current="page">
+            <span class="nav-icon">[00]</span>
+            <span>Programa de Asignatura</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/unidad1.html" class="nav-link">
+            <span class="nav-icon">[U1]</span>
+            <span>Unidad I: Fundamentos y Procesos</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/unidad2.html" class="nav-link">
+            <span class="nav-icon">[U2]</span>
+            <span>Unidad II: Técnicas y Anti-Forense</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/unidad3.html" class="nav-link">
+            <span class="nav-icon">[U3]</span>
+            <span>Unidad III: Casos de Uso y Nube/IoT</span>
+          </a>
+        </li>
+    <!--     <li class="nav-item">
+          <a href="pages/manual-laboratorio.html" class="nav-link">
+            <span class="nav-icon">[LB]</span>
+            <span>Manual de Laboratorio y Peritaje</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="pages/seguridad-despliegue.html" class="nav-link">
+            <span class="nav-icon">[SC]</span>
+            <span>Seguridad y Despliegue GitHub</span>
+          </a>
+        </li> -->
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="security-pill">● CSP STRICT &amp; NO-COOKIES</div>
+      <div>DGUTyP · SEP · Vigencia 2024</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="top-bar">
+      <div class="breadcrumb">root / e-ifor-3 / <span>index.html</span></div>
+      <div class="meta-tags">
+        <span class="tag">75 Horas Totales</span>
+        <span class="tag">4.69 Créditos</span>
+        <span class="tag">ISO/IEC 27037 · RFC 3227</span>
+      </div>
+    </div>
+
+    <main class="content-area">
+      
+<section class="unit-hero">
+  <h1>Programa de Asignatura: Informática Forense</h1>
+  <p>
+    <strong>Propósito de aprendizaje:</strong> El estudiante analizará la infraestructura de tecnologías de la información ante eventos de seguridad ocurridos e implementará las acciones previstas para minimizar el impacto en la continuidad del negocio y evitar dichos eventos de seguridad en el futuro (DGUTyP, 2024).
+  </p>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Cuatrimestre / Modalidad</div>
+      <div class="kpi-value">8° · Escolarizada</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Carga Horaria</div>
+      <div class="kpi-value">30h Saber / 45h Hacer</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Horas por Semana</div>
+      <div class="kpi-value">5 Horas / Semana</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Competencia</div>
+      <div class="kpi-value">Específica (TI-ID)</div>
+    </div>
+  </div>
+</section>
+
+<section class="slides-section" aria-label="Presentación ejecutiva de la asignatura">
+  <div class="slides-toolbar">
+    <div class="slides-title">[SLIDE-DECK] Encuadre General de la Asignatura (E-IFOR-3)</div>
+    <div class="slide-controls">
+      <button id="prevSlide" class="btn-slide" type="button">◄ Anterior</button>
+      <span id="slideCounter" class="slide-counter">Diapositiva 1 / 4</span>
+      <button id="nextSlide" class="btn-slide" type="button">Siguiente ►</button>
+    </div>
+  </div>
+  <div class="progress-bar-container"><div id="slideProgress" class="progress-bar-fill"></div></div>
+
+  <div class="slide-viewport">
+    <article class="slide active">
+      <div class="slide-header">
+        <h2>1. Competencia Profesional y Alineación Institucional</h2>
+        <span class="slide-num">SLIDE 01 // DGUTyP</span>
+      </div>
+      <p><strong>Competencia a la que contribuye:</strong> Desarrollar soluciones innovadoras de integración de tecnologías de la información mediante metodologías y herramientas de seguridad informática, internet de las cosas, sistemas inteligentes y administración de proyectos; con base en las normas y estándares aplicables para atender las áreas de oportunidad, resolver las necesidades y optimizar los procesos y recursos de diversos sectores.</p>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>Enfoque Basado en Competencias</h3>
+          <ul>
+            <li><strong>Saber (30 hrs):</strong> Fundamentos legales, normas ISO/IEC, arquitecturas de almacenamiento y protocolos.</li>
+            <li><strong>Saber Hacer (45 hrs):</strong> Adquisición bit a bit, carving, análisis de RAM, redes, nube e IoT.</li>
+            <li><strong>Ser y Convivir:</strong> Ética pericial, imparcialidad y cadena de custodia ininterrumpida.</li>
+          </ul>
+        </div>
+        <div class="slide-box">
+          <h3>Plan Maestro de Seguridad (7 Capas)</h3>
+          <ul>
+            <li>1) Políticas y procedimientos recomendados</li>
+            <li>2) Seguridad física y 3) Perímetro</li>
+            <li>4) Red interna y 5) Host</li>
+            <li>6) Aplicación y 7) Datos</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>2. Mapa Curricular de Unidades de Aprendizaje</h2>
+        <span class="slide-num">SLIDE 02 // ESTRUCTURA</span>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Unidad de Aprendizaje</th>
+              <th>Horas Saber</th>
+              <th>Horas Saber Hacer</th>
+              <th>Horas Totales</th>
+              <th>Enlace Directo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>I. Fundamentos y procesos de cómputo forense</strong></td>
+              <td>8</td>
+              <td>12</td>
+              <td>20</td>
+              <td><a href="pages/unidad1.html" style="color:var(--accent-cyan);">Abrir Unidad I →</a></td>
+            </tr>
+            <tr>
+              <td><strong>II. Técnicas y herramientas para el análisis forense</strong></td>
+              <td>8</td>
+              <td>12</td>
+              <td>20</td>
+              <td><a href="pages/unidad2.html" style="color:var(--accent-cyan);">Abrir Unidad II →</a></td>
+            </tr>
+            <tr>
+              <td><strong>III. Casos de uso (Multiplataforma, Redes, Cloud e IoT)</strong></td>
+              <td>14</td>
+              <td>21</td>
+              <td>35</td>
+              <td><a href="pages/unidad3.html" style="color:var(--accent-cyan);">Abrir Unidad III →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>3. Funciones y Capacidades de Evaluación del Plan Maestro</h2>
+        <span class="slide-num">SLIDE 03 // CRITERIOS</span>
+      </div>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>Planificación</h3>
+          <p>Diagnóstico de requisitos de seguridad, análisis de riesgos, presupuesto de recursos materiales/humanos por las 7 capas y cronograma de implementación.</p>
+        </div>
+        <div class="slide-box">
+          <h3>Implementación</h3>
+          <p>Estructura organizacional (roles y responsabilidades), controles de seguridad, bitácora y registro de políticas y costos de inversión.</p>
+        </div>
+        <div class="slide-box">
+          <h3>Evaluación y Auditoría</h3>
+          <p>Estrategias de monitoreo, gestión de incidentes, pruebas de penetración controladas, madurez y plan de mejora continua.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>4. Perfil Docente, Espacios Formativos y Certificaciones</h2>
+        <span class="slide-num">SLIDE 04 // RECURSOS</span>
+      </div>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>Espacios y Medios Didácticos</h3>
+          <ul>
+            <li><strong>Aula y Laboratorio/Taller:</strong> Equipo de red, computadoras, software de monitoreo y seguridad, software de simulación y plataforma LMS.</li>
+            <li><strong>Métodos:</strong> Análisis de caso de estudio y simulación forense.</li>
+          </ul>
+        </div>
+        <div class="slide-box">
+          <h3>Referentes Profesionales</h3>
+          <ul>
+            <li>Certificaciones de referencia: <strong>EC-Council C|HFI</strong>, Cisco CyberOps / CCNA.</li>
+            <li>Experiencia en Centros de Operaciones de Seguridad (SOC) y respuesta a incidentes.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="media-section" aria-label="Recurso audiovisual introductorio">
+  <h2>Recurso Audiovisual de Referencia: Introducción al Cómputo Forense</h2>
+  <p>Material multimedia listado en el repositorio oficial de contenidos de la asignatura (integrado mediante dominio sin cookies y atributos de aislamiento).</p>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/Thadn0qPbMQ"
+          title="Fundamentos y procesos de Informática Forense"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-info">
+        <h3>Fundamentos y Procesos de Informática Forense</h3>
+        <p>Recurso de apoyo para la comprensión del ciclo de vida de la evidencia digital y metodología pericial (ID: Thadn0qPbMQ).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bottom-triad-header">
+  <h2>[MÓDULO DE EVALUACIÓN Y TRABAJO INTEGRAL DE LA ASIGNATURA]</h2>
+</div>
+
+<section class="triad-grid" aria-label="Actividades de clase, práctica y examen">
+  <article class="triad-col col-clase">
+    <div class="triad-header">
+      <span class="triad-badge">01 // EN AULA</span>
+      <h3>Actividades de Clase</h3>
+    </div>
+    <div class="triad-body">
+      <h4>Análisis de Caso y Plan Maestro</h4>
+      <ul>
+        <li><strong>Mesa de Triaje Institucional:</strong> Identificación de las 7 capas de defensa profunda ante un incidente corporativo.</li>
+        <li><strong>Mapa Normativo Comparado:</strong> Relación entre ISO/IEC 27037, RFC 3227 y los artículos 227-228 y 368 del CNPP de México.</li>
+        <li><strong>Debate Ético Pericial:</strong> Delimitación de funciones entre el Primer Responsable (DEFR) y el Especialista (DES).</li>
+      </ul>
+      <h4>Instrumentos DGUTyP</h4>
+      <p>Estudio de caso, lista de cotejo y rúbrica de evaluación formativa.</p>
+    </div>
+  </article>
+
+  <article class="triad-col col-practica">
+    <div class="triad-header">
+      <span class="triad-badge">02 // LABORATORIO</span>
+      <h3>Actividades de Práctica</h3>
+    </div>
+    <div class="triad-body">
+      <h4>Ruta de Prácticas de Laboratorio (45 hrs)</h4>
+      <ol>
+        <li><strong>U1 — Imagenología y Hash:</strong> Creación de imagen bit a bit (.E01 / RAW) con FTK Imager / <code>dcfldd</code> y apertura de Cadena de Custodia.</li>
+        <li><strong>U2 — Carving y Anti-Forense:</strong> Recuperación con <code>foremost</code>, detección de Magic Numbers y extracción esteganográfica.</li>
+        <li><strong>U3 — Multiplataforma y Red:</strong> Análisis de RAM con Volatility, SQLite de navegadores y tráfico <code>.pcap</code> en Wireshark.</li>
+      </ol>
+      <p><a href="pages/manual-laboratorio.html" style="color:var(--accent-emerald);font-weight:600;">Ir al Manual Técnico Paso a Paso →</a></p>
+    </div>
+  </article>
+
+  <article class="triad-col col-examen">
+    <div class="triad-header">
+      <span class="triad-badge">03 // EVALUACIÓN</span>
+      <h3>Examen Diagnóstico</h3>
+    </div>
+    <div class="triad-body">
+      <form id="unitQuizForm">
+        <div class="quiz-item" data-answer="b">
+          <div class="quiz-question">1. ¿Cuál es el orden correcto de volatilidad según RFC 3227?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> Disco duro → Memoria RAM → Caché CPU</label>
+            <label><input type="radio" name="q1" value="b"> Registros/Caché CPU → Memoria RAM → Red → Disco</label>
+            <label><input type="radio" name="q1" value="c"> Nube → Cintas de respaldo → Procesos activos</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="a">
+          <div class="quiz-question">2. ¿Qué norma internacional define los roles DEFR y DES?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> ISO/IEC 27037:2012</label>
+            <label><input type="radio" name="q2" value="b"> NIST SP 800-88</label>
+            <label><input type="radio" name="q2" value="c"> UNE 197010</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="c">
+          <div class="quiz-question">3. ¿Qué artículos del CNPP mexicano regulan la Cadena de Custodia?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> Artículos 211 bis 1 al 7</label>
+            <label><input type="radio" name="q3" value="b"> Artículos 1 y 16 Constitucionales</label>
+            <label><input type="radio" name="q3" value="c"> Artículos 227 y 228 del CNPP</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-eval">Verificar Examen Diagnóstico</button>
+        <div id="quizResult" class="quiz-result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </article>
+</section>
+
+<section class="refs-box">
+  <h3>Referencias Bibliográficas Oficiales de la Asignatura (APA 7ª ed.)</h3>
+  <ul class="refs-list">
+    <li>Brooks, C. L. (2015). <em>All in one. CHFI. Computer Hacking Forensic Investigator Certification. Exam Guide</em>. McGraw-Hill Education.</li>
+    <li>Dirección General de Universidades Tecnológicas y Politécnicas [DGUTyP]. (2024). <em>Hoja de asignatura: Informática Forense (Clave E-IFOR-3)</em>. Secretaría de Educación Pública. México.</li>
+    <li>Kävrestad, J., Birath, M., &amp; Clarke, N. (2023). <em>Fundamentals of Digital Forensics</em>. Springer.</li>
+    <li>Wilington, D. B. (2023). <em>Computer Hacking Forensic Investigator (CHFI) – for Beginners: Learn how to identify, track, and prosecute computer criminals</em>.</li>
+  </ul>
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+      Asignatura: Informática Forense (Clave E-IFOR-3) — Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP).
+      Entorno estático endurecido contra XSS, Clickjacking y fugas de metadatos.
+    </footer>
+  </div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

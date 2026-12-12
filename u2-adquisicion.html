@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adquisición de Datos, Orden de Volatilidad e Imagenología | Informática Forense (E-IFOR-3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰ MENÚ</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-header">
+      <span class="brand-badge">CLAVE: E-IFOR-3 · 8° CUAT.</span>
+      <div class="brand-title">INFORMÁTICA FORENSE</div>
+      <div class="brand-subtitle">Ing. en Tecnologías de la Información e Innovación Digital (DGUTyP)</div>
+    </div>
+    <nav class="nav-section">
+      <div class="nav-group-title">PROGRAMA DE ASIGNATURA</div>
+<a href="index.html" class="nav-link ">[00] Encuadre y Programa</a>
+<div class="nav-group-title">UNIDAD I · FUNDAMENTOS Y PROCESOS</div>
+<a href="u1-fundamentos.html" class="nav-link ">[1.1] Concepto y Cibercrímenes</a>
+<a href="u1-roles-leyes.html" class="nav-link ">[1.2] Roles, Ética y Legislación</a>
+<a href="u1-fases-peritaje.html" class="nav-link ">[1.3] Fases y Peritaje Informático</a>
+<div class="nav-group-title">UNIDAD II · TÉCNICAS Y ANTI-FORENSE</div>
+<a href="u2-almacenamiento.html" class="nav-link ">[2.1] Almacenamiento y Archivos</a>
+<a href="u2-adquisicion.html" class="nav-link active">[2.2] Adquisición e Imagenología</a>
+<a href="u2-antiforense.html" class="nav-link ">[2.3] Contramedidas Anti-Forenses</a>
+<div class="nav-group-title">UNIDAD III · CASOS DE USO AVANZADOS</div>
+<a href="u3-sistemas.html" class="nav-link ">[3.1] Forense en Win, Linux y Mac</a>
+<a href="u3-redes-mail.html" class="nav-link ">[3.2] Redes, Web, Mail y Social</a>
+<a href="u3-cloud-iot.html" class="nav-link ">[3.3] Cloud Forensics e IoT</a>
+<div class="nav-group-title">RECURSOS Y BIBLIOGRAFÍA</div>
+<a href="herramientas-apa.html" class="nav-link ">[04] Herramientas y APA 7ª Ed.</a>
+
+    </nav>
+    <div class="sidebar-footer">
+      <div><span class="status-dot"></span>ISO/IEC 27037 · CNPP Art. 227</div>
+      <div style="margin-top:4px;">75 Horas Totales · 4.69 Créditos</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="top-bar">
+      <div class="breadcrumb">LABORATORIO FORENSE // <span>UNIDAD II // 2.2 ADQUISICIÓN DE DATOS E IMAGENOLOGÍA FORENSE</span></div>
+      <div class="meta-pills">
+        <span class="pill cyan">DGUTyP 2024</span>
+        <span class="pill">Saber: 30h | Saber Hacer: 45h</span>
+        <span class="pill">Modalidad Escolarizada</span>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <section class="page-hero">
+        <span class="hero-tag">UNIDAD II · TÉCNICAS Y HERRAMIENTAS PARA EL ANÁLISIS FORENSE</span>
+        <h1>Adquisición de Datos, Orden de Volatilidad e Imagenología</h1>
+        <p>Metodología de adquisición estática y en vivo, jerarquía de volatilidad RFC 3227, bloqueadores de escritura, esterilización NIST SP 800-88 y creación de imágenes forenses con FTK Imager, dd y dcfldd.</p>
+      </section>
+
+      <section class="slides-container" aria-label="Presentación en Diapositivas">
+        <div class="slides-toolbar">
+          <div class="slides-title-bar">▣ DIAPOSITIVAS DEL TEMA: RFC 3227, Write Blockers, dd, dcfldd y Formatos E01</div>
+          <div class="slides-controls">
+            <button class="slide-btn" id="prevSlide" onclick="changeSlide(-1)">◀ Anterior</button>
+            <span class="slide-counter" id="slideCounter">1 / 1</span>
+            <button class="slide-btn" id="nextSlide" onclick="changeSlide(1)">Siguiente ▶</button>
+          </div>
+        </div>
+        <div class="slide-viewport" id="slideViewport">
+          
+<div class="slide active">
+  <div class="slide-header">
+    <h2>Adquisición Estática (Post-Mortem) vs. Adquisición en Vivo</h2>
+    <span class="slide-number">DIAPOSITIVA 01 / 04</span>
+  </div>
+  <div class="grid-2">
+    <div class="tech-card" style="border-left: 3px solid var(--accent-cyan);">
+      <h4>Adquisición Estática (Post-Mortem)</h4>
+      <p>Se ejecuta con el sistema apagado. El disco duro se extrae y se conecta a la estación pericial mediante un <strong>bloqueador de escritura por hardware</strong>. Garantiza cero alteración de marcas de tiempo del SO fuente.</p>
+    </div>
+    <div class="tech-card" style="border-left: 3px solid var(--accent-amber);">
+      <h4>Adquisición en Vivo (Live Acquisition)</h4>
+      <p>Se ejecuta con el equipo encendido cuando existe cifrado activo en disco (BitLocker, VeraCrypt, LUKS) cuya clave reside en RAM, o en servidores críticos de alta disponibilidad.</p>
+    </div>
+  </div>
+  <div class="tech-card" style="margin-top:1rem;">
+    <h4>Bloqueadores de Escritura (Write Blockers)</h4>
+    <p><strong>Por Hardware:</strong> Puentes forenses dedicados (Tableau, CRU WiebeTech) que filtran comandos de escritura a nivel de bus (SATA, NVMe, USB). <strong>Por Software:</strong> Montaje en solo lectura en Linux (<code>mount -o ro</code>) o clave <code>StorageDevicePolicies</code> en Windows.</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Orden de Volatilidad de la Evidencia (RFC 3227)</h2>
+    <span class="slide-number">DIAPOSITIVA 02 / 04</span>
+  </div>
+  <p>Conforme a <strong>IETF RFC 3227</strong>, el investigador debe recolectar la información desde lo más efímero hacia lo más persistente:</p>
+  <ol>
+    <li><strong>Registros del procesador y Caché de la CPU</strong> (nanosegundos).</li>
+    <li><strong>Memoria de acceso aleatorio (RAM)</strong> y estado del Kernel.</li>
+    <li><strong>Conexiones de red activas</strong>, tablas de enrutamiento, caché ARP y sockets TCP/UDP.</li>
+    <li><strong>Procesos en ejecución</strong> y memoria swap / paginación (<code>pagefile.sys</code>).</li>
+    <li><strong>Unidades de almacenamiento no volátil</strong> (HDD, SSD, USB, tarjetas Flash).</li>
+    <li><strong>Medios secundarios y respaldos</strong> (cintas, discos ópticos).</li>
+    <li><strong>Bitácoras históricas y registros remotos</strong> en servidores SIEM o nube.</li>
+  </ol>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Preparación de Imagen Forense y Comandos en Linux</h2>
+    <span class="slide-number">DIAPOSITIVA 03 / 04</span>
+  </div>
+  <p>Previo a la adquisición, se realiza la <strong>esterilización (wiping)</strong> del medio de destino bajo el estándar <strong>NIST SP 800-88</strong>. Posteriormente se ejecuta la duplicación bit a bit:</p>
+  <div class="terminal-box">
+    <span class="comment"># 1. Adquisición tradicional bit a bit con dd</span><br>
+    <span class="cmd">sudo dd if=/dev/sdb of=/evidencias/disco_caso01.dd bs=64k status=progress conv=noerror,sync</span><br><br>
+    <span class="comment"># 2. Adquisición forense optimizada con hash SHA-256 en tiempo real y fragmentación (dcfldd)</span><br>
+    <span class="cmd">sudo dcfldd if=/dev/sdb of=/evidencias/disco_caso01.dd hash=sha256 hashlog=/evidencias/dcfldd_hash.log split=2G splitformat=001</span><br><br>
+    <span class="comment"># 3. Verificación criptográfica independiente</span><br>
+    <span class="cmd">sha256sum /dev/sdb && sha256sum /evidencias/disco_caso01.dd</span>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Formatos de Imagen Forense y Adquisición con FTK Imager</h2>
+    <span class="slide-number">DIAPOSITIVA 04 / 04</span>
+  </div>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:1rem; margin-bottom:1rem;">
+    <div class="tech-card">
+      <h4>RAW / DD</h4>
+      <p>Copia binaria exacta sector a sector sin compresión ni metadatos añadidos. Compatibilidad universal.</p>
+    </div>
+    <div class="tech-card">
+      <h4>E01 (Expert Witness)</h4>
+      <p>Estándar EnCase: incluye metadatos del caso, compresión y hashes MD5/SHA-1 embebidos por bloque.</p>
+    </div>
+    <div class="tech-card">
+      <h4>AFF (Advanced Forensic)</h4>
+      <p>Formato abierto extensible diseñado por Simson Garfinkel con soporte de compresión y metadatos.</p>
+    </div>
+  </div>
+  <p><strong>Verificación en FTK Imager:</strong> Al activar <em>Verify images after creation</em>, el <code>Computed Hash</code> (unidad física) y el <code>Report Hash</code> (imagen generada) deben mostrar estrictamente el estado <strong>Match</strong>.</p>
+</div>
+
+        </div>
+        <div class="slide-dots" id="slideDots"></div>
+      </section>
+
+      <section class="video-section">
+        <div class="section-heading">▶ Videografía de Apoyo y Demostraciones Forenses (YouTube)</div>
+        <p class="section-sub">Material audiovisual integrado conforme al programa de estudios para reforzar procedimientos técnicos y periciales.</p>
+        <div class="video-grid">
+          
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/Thadn0qPbMQ" title="Metodología de Adquisición Forense" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Adquisición de Evidencia Digital y Cadena de Custodia</h4>
+      <p>Principios de duplicación bit a bit, bloqueadores de escritura y validación criptográfica.</p>
+    </div>
+    <a class="yt-external" href="https://youtu.be/Thadn0qPbMQ?si=gJIwHDzEzH5fhzlI" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/1r0m2G7A2cQ" title="Uso de dcfldd y FTK Imager" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Tutorial Práctico: Clonado Bit a Bit con FTK Imager y Linux</h4>
+      <p>Procedimiento paso a paso para crear imágenes E01 y RAW verificando coincidencia MD5/SHA-256.</p>
+    </div>
+    <a class="yt-external" href="https://www.youtube.com/watch?v=1r0m2G7A2cQ" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="bottom-tri-section">
+        <div class="tri-header">
+          <h2>⚡ Evaluación y Transferencia del Aprendizaje</h2>
+        </div>
+        <div class="tri-grid">
+          <article class="tri-card clase">
+            <div>
+              <span class="tri-badge">01 · Actividades de Clase (Aula)</span>
+              
+<h3>Simulación de Orden de Volatilidad (RFC 3227)</h3>
+<p>Ejercicio en aula de toma de decisiones ante un servidor empresarial comprometido:</p>
+<ul>
+  <li>Ordenar 10 artefactos tecnológicos (caché ARP, discos HDD, RAM, registros de CPU, respaldos en cinta, logs en la nube) de mayor a menor volatilidad.</li>
+  <li>Justificar cuándo optar por <em>Live Acquisition</em> frente a <em>Post-Mortem</em>.</li>
+</ul>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Estudio de Caso</span>
+              <span>Dimensión Conceptual</span>
+            </div>
+          </article>
+
+          <article class="tri-card practica">
+            <div>
+              <span class="tri-badge">02 · Actividades de Práctica (Lab)</span>
+              
+<h3>Lab 2.2: Práctica Guiada "TechSolutions S.A."</h3>
+<p>En estación Ubuntu / CAINE Linux, adquirir la imagen de una memoria USB sospechosa de 8 GB:</p>
+<ol>
+  <li>Identificar el dispositivo con <code>sudo fdisk -l</code> y desmontar con <code>sudo umount /dev/sdb1</code>.</li>
+  <li>Generar <code>evidencia.dd</code> con <code>dcfldd</code> y registrar <code>hash=sha256</code>.</li>
+  <li>Validar coincidencia exacta entre <code>hash_origen.txt</code> y <code>sha256sum</code>.</li>
+</ol>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Rúbrica / Cotejo</span>
+              <span>Saber Hacer</span>
+            </div>
+          </article>
+
+          <article class="tri-card examen">
+            <div>
+              <span class="tri-badge">03 · Examen y Autoevaluación</span>
+              
+<h3>Evaluación Rápida: Adquisición</h3>
+<div class="quiz-item">
+  <div class="quiz-q">1. En el comando dd, ¿qué función cumple el parámetro conv=noerror,sync?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u22_1" value="a"> Continúa ante sectores dañados y rellena con ceros para mantener alineación</label>
+    <label><input type="radio" name="q_u22_1" value="b"> Comprime la imagen en formato ZIP automáticamente</label>
+  </div>
+</div>
+<div class="quiz-item">
+  <div class="quiz-q">2. ¿Cuál formato de imagen forense integra metadatos del perito, compresión y hashes por bloque?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u22_2" value="a"> RAW / DD</label>
+    <label><input type="radio" name="q_u22_2" value="b"> E01 (Expert Witness Format)</label>
+  </div>
+</div>
+<button class="quiz-btn" onclick="evaluateQuiz(this, ['a', 'b'])">Calificar Tema 2.2</button>
+<div class="quiz-result"></div>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Validación de Competencia</span>
+              <span>DGUTyP E-IFOR-3</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>Programa Educativo:</strong> Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital · Clave E-IFOR-3</div>
+      <div>Vigente a partir de Septiembre de 2024 · Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP)</div>
+    </footer>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('slideDots');
+    const counterEl = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    function initSlides() {
+      if (!slides.length) return;
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Ir a diapositiva ' + (idx + 1));
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+      updateSlideUI();
+    }
+
+    function changeSlide(dir) {
+      goToSlide(currentSlide + dir);
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      updateSlideUI();
+    }
+
+    function updateSlideUI() {
+      counterEl.textContent = (currentSlide + 1) + ' / ' + slides.length;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function evaluateQuiz(btn, correctAnswers) {
+      const card = btn.closest('.tri-card');
+      const questions = card.querySelectorAll('.quiz-item');
+      let score = 0;
+      questions.forEach((q, idx) => {
+        const selected = q.querySelector('input[type="radio"]:checked');
+        if (selected && selected.value === correctAnswers[idx]) {
+          score++;
+          q.style.borderColor = '#10b981';
+        } else {
+          q.style.borderColor = '#ef4444';
+        }
+      });
+      const res = card.querySelector('.quiz-result');
+      res.textContent = `Resultado: ${score} de ${questions.length} reactivos correctos (${Math.round((score/questions.length)*100)}%).`;
+    }
+
+    initSlides();
+  </script>
+</body>
+</html>

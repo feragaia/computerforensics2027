@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concepto de Cómputo Forense, Cibercrímenes y Evidencia Digital | Informática Forense (E-IFOR-3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰ MENÚ</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-header">
+      <span class="brand-badge">CLAVE: E-IFOR-3 · 8° CUAT.</span>
+      <div class="brand-title">INFORMÁTICA FORENSE</div>
+      <div class="brand-subtitle">Ing. en Tecnologías de la Información e Innovación Digital (DGUTyP)</div>
+    </div>
+    <nav class="nav-section">
+      <div class="nav-group-title">PROGRAMA DE ASIGNATURA</div>
+<a href="index.html" class="nav-link ">[00] Encuadre y Programa</a>
+<div class="nav-group-title">UNIDAD I · FUNDAMENTOS Y PROCESOS</div>
+<a href="u1-fundamentos.html" class="nav-link active">[1.1] Concepto y Cibercrímenes</a>
+<a href="u1-roles-leyes.html" class="nav-link ">[1.2] Roles, Ética y Legislación</a>
+<a href="u1-fases-peritaje.html" class="nav-link ">[1.3] Fases y Peritaje Informático</a>
+<div class="nav-group-title">UNIDAD II · TÉCNICAS Y ANTI-FORENSE</div>
+<a href="u2-almacenamiento.html" class="nav-link ">[2.1] Almacenamiento y Archivos</a>
+<a href="u2-adquisicion.html" class="nav-link ">[2.2] Adquisición e Imagenología</a>
+<a href="u2-antiforense.html" class="nav-link ">[2.3] Contramedidas Anti-Forenses</a>
+<div class="nav-group-title">UNIDAD III · CASOS DE USO AVANZADOS</div>
+<a href="u3-sistemas.html" class="nav-link ">[3.1] Forense en Win, Linux y Mac</a>
+<a href="u3-redes-mail.html" class="nav-link ">[3.2] Redes, Web, Mail y Social</a>
+<a href="u3-cloud-iot.html" class="nav-link ">[3.3] Cloud Forensics e IoT</a>
+<div class="nav-group-title">RECURSOS Y BIBLIOGRAFÍA</div>
+<a href="herramientas-apa.html" class="nav-link ">[04] Herramientas y APA 7ª Ed.</a>
+
+    </nav>
+    <div class="sidebar-footer">
+      <div><span class="status-dot"></span>ISO/IEC 27037 · CNPP Art. 227</div>
+      <div style="margin-top:4px;">75 Horas Totales · 4.69 Créditos</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="top-bar">
+      <div class="breadcrumb">LABORATORIO FORENSE // <span>UNIDAD I // 1.1 CONCEPTO, CIBERCRÍMENES Y EVIDENCIA DIGITAL</span></div>
+      <div class="meta-pills">
+        <span class="pill cyan">DGUTyP 2024</span>
+        <span class="pill">Saber: 30h | Saber Hacer: 45h</span>
+        <span class="pill">Modalidad Escolarizada</span>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <section class="page-hero">
+        <span class="hero-tag">UNIDAD I · FUNDAMENTOS Y PROCESOS DE CÓMPUTO FORENSE (20 HRS)</span>
+        <h1>Concepto de Cómputo Forense, Cibercrímenes y Evidencia Digital</h1>
+        <p>Fundamentos científicos de la informática forense, principios de seguridad de la información, clasificación de ciberdelitos, respuesta a incidentes y requisitos técnicos y legales de la evidencia digital.</p>
+      </section>
+
+      <section class="slides-container" aria-label="Presentación en Diapositivas">
+        <div class="slides-toolbar">
+          <div class="slides-title-bar">▣ DIAPOSITIVAS DEL TEMA: Principios, Cibercrímenes y Fuentes de Evidencia</div>
+          <div class="slides-controls">
+            <button class="slide-btn" id="prevSlide" onclick="changeSlide(-1)">◀ Anterior</button>
+            <span class="slide-counter" id="slideCounter">1 / 1</span>
+            <button class="slide-btn" id="nextSlide" onclick="changeSlide(1)">Siguiente ▶</button>
+          </div>
+        </div>
+        <div class="slide-viewport" id="slideViewport">
+          
+<div class="slide active">
+  <div class="slide-header">
+    <h2>Concepto de Cómputo Forense y Método Científico</h2>
+    <span class="slide-number">DIAPOSITIVA 01 / 04</span>
+  </div>
+  <p>La <strong>informática forense</strong> (<em>digital forensics / computer forensics / network forensics</em>) es la disciplina de las ciencias forenses que aplica conocimientos técnicos y metodológicos de las ciencias computacionales para auxiliar a la administración de justicia en la investigación de delitos e incidentes tecnológicos.</p>
+  <div class="grid-4">
+    <div class="tech-card">
+      <h4>1. Confidencialidad</h4>
+      <p>Garantiza que la información obtenida durante la investigación no sea divulgada a entidades no autorizadas (ISO/IEC 27000).</p>
+    </div>
+    <div class="tech-card">
+      <h4>2. Disponibilidad</h4>
+      <p>Asegura que los datos y sistemas permanezcan accesibles y utilizables en el tiempo y forma autorizados.</p>
+    </div>
+    <div class="tech-card">
+      <h4>3. Integridad</h4>
+      <p>Preserva la exactitud y completitud de la información frente a fallos de hardware o manipulación humana.</p>
+    </div>
+    <div class="tech-card">
+      <h4>4. No Repudio</h4>
+      <p>Capacidad de probar fehacientemente que un suceso o transmisión fue originado o recibido por una entidad determinada.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Tipos de Cibercrímenes y Procedimientos de Respuesta</h2>
+    <span class="slide-number">DIAPOSITIVA 02 / 04</span>
+  </div>
+  <div class="grid-2">
+    <div class="tech-card">
+      <h4>Taxonomía de Cibercrímenes</h4>
+      <ul>
+        <li><strong>Footprinting y Escaneo:</strong> Búsqueda silenciosa de puertos abiertos y servicios vulnerables.</li>
+        <li><strong>Exploits y Penetración:</strong> Explotación activa para elevar privilegios o suplantar usuarios.</li>
+        <li><strong>Backdoors y Rootkits:</strong> Software parásito para acceso remoto persistente y ocultamiento.</li>
+        <li><strong>Log Wiping:</strong> Alteración deliberada de registros de eventos para encubrir la intrusión.</li>
+        <li><strong>DoS/DDoS y Ransomware:</strong> Saturación de servicios o cifrado malicioso exigiendo rescate.</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <h4>Procedimientos de Respuesta a Incidentes</h4>
+      <ol>
+        <li><strong>Reporte Inmediato:</strong> Notificación inicial a directivos y administradores al detectar la intrusión.</li>
+        <li><strong>Reportes Adicionales:</strong> Evaluación periódica de impacto, contención y aviso a titulares de datos.</li>
+        <li><strong>Compartición de IoCs:</strong> Envío de Indicadores de Compromiso a CSIRT/CERT ("efecto vacuna").</li>
+        <li><strong>Contención en Caliente:</strong> Aislamiento lógico/físico de la red <em>sin apagar</em> el equipo para proteger la RAM.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Evidencia Digital: Características Técnicas vs. Legales</h2>
+    <span class="slide-number">DIAPOSITIVA 03 / 04</span>
+  </div>
+  <p>La <strong>evidencia digital (mensaje de datos)</strong> es cualquier información almacenada o transmitida en formato binario con valor probatorio para responder: <em>¿qué?, ¿quién?, ¿cómo?, ¿cuándo? y ¿con qué?</em></p>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Características Técnicas (PADF, 2021)</th>
+          <th>Características Legales (RFC 3227; ISO/IEC 27037)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Volátil:</strong> Se destruye si el dispositivo pierde energía (RAM, tablas ARP).</td>
+          <td><strong>Admisible:</strong> Ajustada al marco procesal vigente de la jurisdicción.</td>
+        </tr>
+        <tr>
+          <td><strong>Anónima:</strong> Dificultad intrínseca para vincular IP/usuario con identidad física.</td>
+          <td><strong>Auténtica:</strong> Vínculo ininterrumpido acreditado por Cadena de Custodia.</td>
+        </tr>
+        <tr>
+          <td><strong>Duplicable:</strong> Permite copias bit a bit sin alterar el medio original.</td>
+          <td><strong>Completa:</strong> Relata la totalidad de los hechos sin omisiones sesgadas.</td>
+        </tr>
+        <tr>
+          <td><strong>Alterable y Eliminable:</strong> Exige funciones hash (MD5, SHA-256) para probar inmutabilidad.</td>
+          <td><strong>Auditable y Repetible:</strong> Cualquier perito obtiene idénticos resultados con los mismos métodos.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Fuentes de Evidencia y Adquisición Segura</h2>
+    <span class="slide-number">DIAPOSITIVA 04 / 04</span>
+  </div>
+  <div class="grid-2">
+    <div class="tech-card">
+      <h4>Fuentes Volátiles vs. Persistentes</h4>
+      <ul>
+        <li><strong>Volátiles:</strong> Memoria RAM, volcados del Kernel, conexiones TCP/UDP activas, cachés y tablas de enrutamiento.</li>
+        <li><strong>Persistentes (No Volátiles):</strong> Unidades HDD, SSD, memorias USB, Registry, historiales web, logs, metadatos EXIF y capturas <code>.pcap</code>.</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <h4>Controles Técnicos de Adquisición</h4>
+      <ul>
+        <li><strong>Write Blockers:</strong> Bloqueadores de escritura por hardware/software que evitan modificar el soporte fuente.</li>
+        <li><strong>Bit-Stream Imaging:</strong> Copia sector a sector incluyendo espacio no asignado y particiones ocultas (HPA/DCO).</li>
+        <li><strong>Esterilización (Wiping):</strong> Borrado seguro del disco destino (NIST SP 800-88) antes de guardar la imagen.</li>
+        <li><strong>Factor SSD:</strong> TRIM y Garbage Collection alteran sectores al energizarse; se debe clonar de inmediato.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+        </div>
+        <div class="slide-dots" id="slideDots"></div>
+      </section>
+
+      <section class="video-section">
+        <div class="section-heading">▶ Videografía de Apoyo y Demostraciones Forenses (YouTube)</div>
+        <p class="section-sub">Material audiovisual integrado conforme al programa de estudios para reforzar procedimientos técnicos y periciales.</p>
+        <div class="video-grid">
+          
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/Thadn0qPbMQ" title="Conceptos de Cómputo Forense" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Introducción al Cómputo Forense y Evidencia Digital</h4>
+      <p>Video listado en el programa oficial: principios fundamentales, volatilidad y manejo de prueba digital.</p>
+    </div>
+    <a class="yt-external" href="https://youtu.be/Thadn0qPbMQ?si=gJIwHDzEzH5fhzlI" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/52f7g2J9E2k" title="Extracción de Memoria RAM con FTK Imager" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Demostración de Adquisición en Caliente (RAM) con FTK Imager</h4>
+      <p>Captura de artefactos volátiles en memoria RAM y cálculo de sumas de verificación MD5/SHA-256.</p>
+    </div>
+    <a class="yt-external" href="https://www.youtube.com/watch?v=52f7g2J9E2k" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="bottom-tri-section">
+        <div class="tri-header">
+          <h2>⚡ Evaluación y Transferencia del Aprendizaje</h2>
+        </div>
+        <div class="tri-grid">
+          <article class="tri-card clase">
+            <div>
+              <span class="tri-badge">01 · Actividades de Clase (Aula)</span>
+              
+<h3>Análisis de Taxonomía de Ciberincidentes</h3>
+<p>A partir de un escenario corporativo de intrusión, el grupo clasifica los vectores de ataque detectados:</p>
+<ul>
+  <li>Diferenciar entre escaneo de puertos, despliegue de exploits, backdoors y ransomware.</li>
+  <li>Establecer la secuencia de <strong>Contención en Caliente</strong> vs. apagado de emergencia y redactar el <em>Reporte Inmediato</em> con IoCs para el CSIRT/CERT.</li>
+</ul>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Estudio de Caso</span>
+              <span>Dimensión Conceptual</span>
+            </div>
+          </article>
+
+          <article class="tri-card practica">
+            <div>
+              <span class="tri-badge">02 · Actividades de Práctica (Lab)</span>
+              
+<h3>Lab 1.1: Extracción de Memoria RAM en Caliente</h3>
+<p>Ejecutar la captura de fuentes volátiles antes de desconectar un equipo comprometido:</p>
+<ol>
+  <li>Conectar una unidad USB esterilizada (NIST SP 800-88).</li>
+  <li>Ejecutar <strong>FTK Imager</strong> o <strong>DumpIt</strong> para volcar la memoria RAM física (<code>memdump.raw</code>).</li>
+  <li>Calcular y documentar los hashes <strong>MD5 y SHA-256</strong> iniciales para acreditar integridad.</li>
+</ol>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Rúbrica / Cotejo</span>
+              <span>Saber Hacer</span>
+            </div>
+          </article>
+
+          <article class="tri-card examen">
+            <div>
+              <span class="tri-badge">03 · Examen y Autoevaluación</span>
+              
+<h3>Evaluación Rápida: Tema 1.1</h3>
+<div class="quiz-item">
+  <div class="quiz-q">1. ¿Qué acción debe realizarse si un equipo comprometido se encuentra encendido y contiene procesos maliciosos en RAM?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u11_1" value="a"> Desconectarlo de la corriente eléctrica inmediatamente</label>
+    <label><input type="radio" name="q_u11_1" value="b"> Contención en caliente (aislar red sin apagar) y volcar RAM</label>
+  </div>
+</div>
+<div class="quiz-item">
+  <div class="quiz-q">2. ¿Por qué el hash de un disco SSD puede variar aun sin operaciones de escritura del perito?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u11_2" value="a"> Por rutinas autónomas de firmware TRIM y Garbage Collection</label>
+    <label><input type="radio" name="q_u11_2" value="b"> Porque los discos SSD no soportan algoritmos SHA-256</label>
+  </div>
+</div>
+<button class="quiz-btn" onclick="evaluateQuiz(this, ['b', 'a'])">Calificar Tema 1.1</button>
+<div class="quiz-result"></div>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Validación de Competencia</span>
+              <span>DGUTyP E-IFOR-3</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>Programa Educativo:</strong> Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital · Clave E-IFOR-3</div>
+      <div>Vigente a partir de Septiembre de 2024 · Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP)</div>
+    </footer>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('slideDots');
+    const counterEl = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    function initSlides() {
+      if (!slides.length) return;
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Ir a diapositiva ' + (idx + 1));
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+      updateSlideUI();
+    }
+
+    function changeSlide(dir) {
+      goToSlide(currentSlide + dir);
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      updateSlideUI();
+    }
+
+    function updateSlideUI() {
+      counterEl.textContent = (currentSlide + 1) + ' / ' + slides.length;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function evaluateQuiz(btn, correctAnswers) {
+      const card = btn.closest('.tri-card');
+      const questions = card.querySelectorAll('.quiz-item');
+      let score = 0;
+      questions.forEach((q, idx) => {
+        const selected = q.querySelector('input[type="radio"]:checked');
+        if (selected && selected.value === correctAnswers[idx]) {
+          score++;
+          q.style.borderColor = '#10b981';
+        } else {
+          q.style.borderColor = '#ef4444';
+        }
+      });
+      const res = card.querySelector('.quiz-result');
+      res.textContent = `Resultado: ${score} de ${questions.length} reactivos correctos (${Math.round((score/questions.length)*100)}%).`;
+    }
+
+    initSlides();
+  </script>
+</body>
+</html>

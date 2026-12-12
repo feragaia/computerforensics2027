@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Portal académico de Informática Forense (Clave E-IFOR-3) - DGUTyP SEP">
+  <title>Seguridad y Despliegue GitHub | Informática Forense (E-IFOR-3)</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="mobile-header">
+    <span class="badge-clave">E-IFOR-3 // FORENSE</span>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+      MENÚ [≡]
+    </button>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Navegación principal de la asignatura">
+    <div class="sidebar-header">
+      <span class="badge-clave">CLAVE: E-IFOR-3</span>
+      <h2 class="sidebar-title">Informática Forense</h2>
+      <p class="sidebar-subtitle">Ing. en Tecnologías de la Información e Innovación Digital · 8° Cuatrimestre</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Estructura Curricular</div>
+      <ul class="nav-list">
+        
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link">
+            <span class="nav-icon">[00]</span>
+            <span>Programa de Asignatura</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad1.html" class="nav-link">
+            <span class="nav-icon">[U1]</span>
+            <span>Unidad I: Fundamentos y Procesos</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad2.html" class="nav-link">
+            <span class="nav-icon">[U2]</span>
+            <span>Unidad II: Técnicas y Anti-Forense</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad3.html" class="nav-link">
+            <span class="nav-icon">[U3]</span>
+            <span>Unidad III: Casos de Uso y Nube/IoT</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/manual-laboratorio.html" class="nav-link">
+            <span class="nav-icon">[LB]</span>
+            <span>Manual de Laboratorio y Peritaje</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/seguridad-despliegue.html" class="nav-link active" aria-current="page">
+            <span class="nav-icon">[SC]</span>
+            <span>Seguridad y Despliegue GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="security-pill">● CSP STRICT &amp; NO-COOKIES</div>
+      <div>DGUTyP · SEP · Vigencia 2024</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="top-bar">
+      <div class="breadcrumb">root / e-ifor-3 / <span>pages/seguridad-despliegue.html</span></div>
+      <div class="meta-tags">
+        <span class="tag">75 Horas Totales</span>
+        <span class="tag">4.69 Créditos</span>
+        <span class="tag">ISO/IEC 27037 · RFC 3227</span>
+      </div>
+    </div>
+
+    <main class="content-area">
+      
+<section class="unit-hero">
+  <h1>Arquitectura de Seguridad Funcional y Despliegue Seguro en GitHub</h1>
+  <p>
+    Este portal aplica controles de defensa en profundidad (OWASP Top 10 / hardening estático) para mitigar vulnerabilidades en el entorno de ejecución del navegador y en el flujo CI/CD de publicación en GitHub Pages.
+  </p>
+</section>
+
+<div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th>Vector / Vulnerabilidad</th>
+        <th>Control Implementado en el Código</th>
+        <th>Capa de Protección</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cross-Site Scripting (XSS)</strong></td>
+        <td>Política <code>Content-Security-Policy</code> estricta (<code>default-src 'self'; script-src 'self'; object-src 'none'</code>), cero manejadores inline (<code>onclick</code>), cero uso de <code>eval()</code> y manipulación DOM exclusiva mediante <code>textContent</code>.</td>
+        <td>Aplicación / Navegador</td>
+      </tr>
+      <tr>
+        <td><strong>Tracking y Fuga de Sesión en Embeds</strong></td>
+        <td>Integración de videos de YouTube mediante el dominio oficial sin cookies (<code>https://www.youtube-nocookie.com/embed/...</code>) con política <code>referrerpolicy="strict-origin-when-cross-origin"</code>.</td>
+        <td>Entorno de Contenidos</td>
+      </tr>
+      <tr>
+        <td><strong>MIME Sniffing &amp; Mixed Content</strong></td>
+        <td>Directivas <code>X-Content-Type-Options: nosniff</code> y <code>upgrade-insecure-requests</code> en metadatos HTTP.</td>
+        <td>Transporte / HTTP</td>
+      </tr>
+      <tr>
+        <td><strong>Exposición de Secretos / Supply Chain en GitHub</strong></td>
+        <td>Arquitectura 100% estática sin dependencias externas de terceros (cero CDNs no auditados), archivo <code>.gitignore</code> endurecido, <code>SECURITY.md</code> y flujo GitHub Actions con permisos mínimos (<code>contents: read</code>, <code>pages: write</code>) y acciones fijadas por versión.</td>
+        <td>CI/CD &amp; Repositorio GitHub</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+      Asignatura: Informática Forense (Clave E-IFOR-3) — Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP).
+      Entorno estático endurecido contra XSS, Clickjacking y fugas de metadatos.
+    </footer>
+  </div>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

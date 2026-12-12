@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fases de Investigación Forense y Peritaje Informático | Informática Forense (E-IFOR-3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰ MENÚ</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-header">
+      <span class="brand-badge">CLAVE: E-IFOR-3 · 8° CUAT.</span>
+      <div class="brand-title">INFORMÁTICA FORENSE</div>
+      <div class="brand-subtitle">Ing. en Tecnologías de la Información e Innovación Digital (DGUTyP)</div>
+    </div>
+    <nav class="nav-section">
+      <div class="nav-group-title">PROGRAMA DE ASIGNATURA</div>
+<a href="index.html" class="nav-link ">[00] Encuadre y Programa</a>
+<div class="nav-group-title">UNIDAD I · FUNDAMENTOS Y PROCESOS</div>
+<a href="u1-fundamentos.html" class="nav-link ">[1.1] Concepto y Cibercrímenes</a>
+<a href="u1-roles-leyes.html" class="nav-link ">[1.2] Roles, Ética y Legislación</a>
+<a href="u1-fases-peritaje.html" class="nav-link active">[1.3] Fases y Peritaje Informático</a>
+<div class="nav-group-title">UNIDAD II · TÉCNICAS Y ANTI-FORENSE</div>
+<a href="u2-almacenamiento.html" class="nav-link ">[2.1] Almacenamiento y Archivos</a>
+<a href="u2-adquisicion.html" class="nav-link ">[2.2] Adquisición e Imagenología</a>
+<a href="u2-antiforense.html" class="nav-link ">[2.3] Contramedidas Anti-Forenses</a>
+<div class="nav-group-title">UNIDAD III · CASOS DE USO AVANZADOS</div>
+<a href="u3-sistemas.html" class="nav-link ">[3.1] Forense en Win, Linux y Mac</a>
+<a href="u3-redes-mail.html" class="nav-link ">[3.2] Redes, Web, Mail y Social</a>
+<a href="u3-cloud-iot.html" class="nav-link ">[3.3] Cloud Forensics e IoT</a>
+<div class="nav-group-title">RECURSOS Y BIBLIOGRAFÍA</div>
+<a href="herramientas-apa.html" class="nav-link ">[04] Herramientas y APA 7ª Ed.</a>
+
+    </nav>
+    <div class="sidebar-footer">
+      <div><span class="status-dot"></span>ISO/IEC 27037 · CNPP Art. 227</div>
+      <div style="margin-top:4px;">75 Horas Totales · 4.69 Créditos</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="top-bar">
+      <div class="breadcrumb">LABORATORIO FORENSE // <span>UNIDAD I // 1.3 FASES DEL CÓMPUTO FORENSE Y PERITAJE</span></div>
+      <div class="meta-pills">
+        <span class="pill cyan">DGUTyP 2024</span>
+        <span class="pill">Saber: 30h | Saber Hacer: 45h</span>
+        <span class="pill">Modalidad Escolarizada</span>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <section class="page-hero">
+        <span class="hero-tag">UNIDAD I · FUNDAMENTOS Y PROCESOS DE CÓMPUTO FORENSE</span>
+        <h1>Fases de Investigación Forense y Peritaje Informático</h1>
+        <p>Desarrollo metodológico de las cuatro fases del cómputo forense (Primera Respuesta, Pre-investigación, Investigación y Post-investigación) y proceso normado de elaboración y defensa del dictamen pericial.</p>
+      </section>
+
+      <section class="slides-container" aria-label="Presentación en Diapositivas">
+        <div class="slides-toolbar">
+          <div class="slides-title-bar">▣ DIAPOSITIVAS DEL TEMA: Las 4 Fases y Publicación del Dictamen Pericial</div>
+          <div class="slides-controls">
+            <button class="slide-btn" id="prevSlide" onclick="changeSlide(-1)">◀ Anterior</button>
+            <span class="slide-counter" id="slideCounter">1 / 1</span>
+            <button class="slide-btn" id="nextSlide" onclick="changeSlide(1)">Siguiente ▶</button>
+          </div>
+        </div>
+        <div class="slide-viewport" id="slideViewport">
+          
+<div class="slide active">
+  <div class="slide-header">
+    <h2>Las 4 Fases del Proceso de Investigación Forense</h2>
+    <span class="slide-number">DIAPOSITIVA 01 / 04</span>
+  </div>
+  <p>Toda investigación de cómputo forense se estructura metódicamente en cuatro fases secuenciales y documentables:</p>
+  <div class="phases-flow">
+    <div class="phase-step">
+      <span class="step-num">FASE 01 · ESCENA</span>
+      <h4>Primera Respuesta</h4>
+      <p>Triaje, inspección física, captura en caliente de RAM (si está encendido), sellado de puertos (si está apagado) y Cadena de Custodia.</p>
+    </div>
+    <div class="phase-step">
+      <span class="step-num">FASE 02 · ALISTAMIENTO</span>
+      <h4>Pre-investigación</h4>
+      <p>Verificación de orden judicial o consentimiento, esterilización (<em>wiping</em>) de discos destino y calibración de <em>write blockers</em>.</p>
+    </div>
+    <div class="phase-step">
+      <span class="step-num">FASE 03 · LABORATORIO</span>
+      <h4>Investigación</h4>
+      <p>Adquisición bit a bit (.E01, .RAW), verificación hash, <em>file carving</em>, examen de logs, metadatos y líneas de tiempo.</p>
+    </div>
+    <div class="phase-step">
+      <span class="step-num">FASE 04 · CIERRE</span>
+      <h4>Post-investigación</h4>
+      <p>Consolidación de hallazgos, redacción del dictamen pericial, resguardo en bolsas antiestáticas y ratificación oral.</p>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Protocolo de Acción en Escena (Primera Respuesta)</h2>
+    <span class="slide-number">DIAPOSITIVA 02 / 04</span>
+  </div>
+  <div class="grid-2">
+    <div class="tech-card" style="border-top: 3px solid var(--accent-crimson);">
+      <h4>Escenario A: Equipo Apagado</h4>
+      <ul>
+        <li><strong>NO encenderlo</strong> bajo ninguna circunstancia.</li>
+        <li>Desconectar cables de alimentación eléctrica y red física.</li>
+        <li>Etiquetar y sellar puertos USB, lectores y ranuras con fajas de seguridad inviolables.</li>
+        <li>Embalar en contenedores antiestáticos (bolsas Faraday para dispositivos inalámbricos).</li>
+      </ul>
+    </div>
+    <div class="tech-card" style="border-top: 3px solid var(--accent-emerald);">
+      <h4>Escenario B: Equipo Encendido</h4>
+      <ul>
+        <li>Fotografiar pantalla, ventanas activas y estado de conexiones físicas.</li>
+        <li>Realizar <strong>captura en caliente de la memoria RAM</strong> y procesos/sockets activos antes de apagar.</li>
+        <li>Aislar lógicamente de la red para evitar borrado remoto por el atacante.</li>
+        <li>Levantar el acta inicial de Cadena de Custodia con registro horario UTC.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Peritaje Informático y Proceso para su Publicación</h2>
+    <span class="slide-number">DIAPOSITIVA 03 / 04</span>
+  </div>
+  <p>El <strong>peritaje informático (dictamen pericial)</strong> es el documento formal, científico y legal donde el especialista expone objetivamente las operaciones ejecutadas, el instrumental empleado y los resultados comprobables (UNE 197010 / ISO 27042):</p>
+  <ol>
+    <li><strong>Consolidación del Expediente Técnico:</strong> Compilar actas de cadena de custodia, fojas fotográficas, bitácoras de extracción y reportes hash.</li>
+    <li><strong>Estructuración del Informe:</strong> Antecedentes, objeto de la pericia, equipamiento/software (versión y calibración), operaciones paso a paso, interpretación y conclusiones categóricas.</li>
+    <li><strong>Verificación de Reproducibilidad:</strong> Garantizar que cualquier perito independiente obtenga los mismos resultados partiendo de la misma imagen forense.</li>
+    <li><strong>Firma y Publicación Formal:</strong> Suscripción autógrafa o con Firma Electrónica Avanzada (LFEA) para su radicación ante el juzgado o autoridad solicitante.</li>
+    <li><strong>Ratificación y Defensa Oral:</strong> Comparecencia en audiencia judicial pública para responder interrogatorio y contrainterrogatorio como testigo experto.</li>
+  </ol>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Matriz de Trazabilidad: Fases vs. Dictamen Pericial</h2>
+    <span class="slide-number">DIAPOSITIVA 04 / 04</span>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Fase de Investigación</th>
+          <th>Sección del Dictamen Pericial donde se Refleja</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Primera Respuesta</strong></td>
+          <td><em>Antecedentes y Estado Inicial de Evidencias:</em> Hora de intervención, fijación fotográfica y Cadena de Custodia inicial.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Pre-investigación</strong></td>
+          <td><em>Metodología y Equipamiento:</em> Autorización legal, bloqueadores de escritura, series de hardware y certificados de wiping.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Investigación</strong></td>
+          <td><em>Operaciones Técnicas y Análisis:</em> Comandos ejecutados, tablas de coincidencia hash (MD5/SHA-256) y artefactos recuperados.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Post-investigación</strong></td>
+          <td><em>Conclusiones Categóricas y Anexos:</em> Respuestas objetivas a puntos periciales, firmas formales y resguardo de medios.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+        </div>
+        <div class="slide-dots" id="slideDots"></div>
+      </section>
+
+      <section class="video-section">
+        <div class="section-heading">▶ Videografía de Apoyo y Demostraciones Forenses (YouTube)</div>
+        <p class="section-sub">Material audiovisual integrado conforme al programa de estudios para reforzar procedimientos técnicos y periciales.</p>
+        <div class="video-grid">
+          
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/Thadn0qPbMQ" title="Fases del Cómputo Forense" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Ciclo Completo de Investigación Forense Digital</h4>
+      <p>Recorrido desde la primera respuesta en escena hasta la redacción y defensa del dictamen pericial.</p>
+    </div>
+    <a class="yt-external" href="https://youtu.be/Thadn0qPbMQ?si=gJIwHDzEzH5fhzlI" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/k9t6r7m2yL0" title="Creación de Imagen Forense E01" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Creación de Imágenes Forenses Bit a Bit (.E01) y Verificación Hash</h4>
+      <p>Demostración práctica de la Fase de Investigación: adquisición e inspección de integridad criptográfica.</p>
+    </div>
+    <a class="yt-external" href="https://www.youtube.com/watch?v=k9t6r7m2yL0" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="bottom-tri-section">
+        <div class="tri-header">
+          <h2>⚡ Evaluación y Transferencia del Aprendizaje</h2>
+        </div>
+        <div class="tri-grid">
+          <article class="tri-card clase">
+            <div>
+              <span class="tri-badge">01 · Actividades de Clase (Aula)</span>
+              
+<h3>Escenario Guiado: Caso "Finanzas Globales S.A."</h3>
+<p>Análisis de fuga de información confidencial en estación Windows 10 con memoria USB Kingston de 16 GB incautada:</p>
+<ul>
+  <li>Verificar qué acciones corresponden a Primera Respuesta, Pre-investigación, Investigación y Post-investigación.</li>
+  <li>Auditar un dictamen modelo mediante <strong>Lista de Cotejo</strong> conforme a la norma UNE 197010.</li>
+</ul>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Estudio de Caso</span>
+              <span>Dimensión Conceptual</span>
+            </div>
+          </article>
+
+          <article class="tri-card practica">
+            <div>
+              <span class="tri-badge">02 · Actividades de Práctica (Lab)</span>
+              
+<h3>Lab 1.3: Adquisición USB y Prueba de Alteración de 1 Byte</h3>
+<p>Demostración experimental del principio de integridad criptográfica:</p>
+<ol>
+  <li>Adquirir imagen RAW bit a bit de una USB de prueba con <code>dcfldd</code> y calcular su hash <strong>SHA-256</strong>.</li>
+  <li>Recuperar archivos PDF borrados mediante <code>foremost</code>.</li>
+  <li>Duplicar la imagen, alterar intencionalmente <strong>1 byte</strong> en un editor hexadecimal y comprobar la ruptura total del hash SHA-256.</li>
+</ol>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Rúbrica / Cotejo</span>
+              <span>Saber Hacer</span>
+            </div>
+          </article>
+
+          <article class="tri-card examen">
+            <div>
+              <span class="tri-badge">03 · Examen y Autoevaluación</span>
+              
+<h3>Evaluación Rápida: Fases y Peritaje</h3>
+<div class="quiz-item">
+  <div class="quiz-q">1. ¿En qué fase se realiza la esterilización (wiping) de los discos destino y calibración de bloqueadores?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u13_1" value="a"> Fase 2: Pre-investigación</label>
+    <label><input type="radio" name="q_u13_1" value="b"> Fase 4: Post-investigación</label>
+  </div>
+</div>
+<div class="quiz-item">
+  <div class="quiz-q">2. ¿Qué norma establece criterios técnicos para la elaboración de dictámenes periciales en TIC?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u13_2" value="a"> Norma UNE 197010 / ISO 27042</label>
+    <label><input type="radio" name="q_u13_2" value="b"> Protocolo SMTP RFC 822</label>
+  </div>
+</div>
+<button class="quiz-btn" onclick="evaluateQuiz(this, ['a', 'a'])">Calificar Tema 1.3</button>
+<div class="quiz-result"></div>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Validación de Competencia</span>
+              <span>DGUTyP E-IFOR-3</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>Programa Educativo:</strong> Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital · Clave E-IFOR-3</div>
+      <div>Vigente a partir de Septiembre de 2024 · Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP)</div>
+    </footer>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('slideDots');
+    const counterEl = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    function initSlides() {
+      if (!slides.length) return;
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Ir a diapositiva ' + (idx + 1));
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+      updateSlideUI();
+    }
+
+    function changeSlide(dir) {
+      goToSlide(currentSlide + dir);
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      updateSlideUI();
+    }
+
+    function updateSlideUI() {
+      counterEl.textContent = (currentSlide + 1) + ' / ' + slides.length;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function evaluateQuiz(btn, correctAnswers) {
+      const card = btn.closest('.tri-card');
+      const questions = card.querySelectorAll('.quiz-item');
+      let score = 0;
+      questions.forEach((q, idx) => {
+        const selected = q.querySelector('input[type="radio"]:checked');
+        if (selected && selected.value === correctAnswers[idx]) {
+          score++;
+          q.style.borderColor = '#10b981';
+        } else {
+          q.style.borderColor = '#ef4444';
+        }
+      });
+      const res = card.querySelector('.quiz-result');
+      res.textContent = `Resultado: ${score} de ${questions.length} reactivos correctos (${Math.round((score/questions.length)*100)}%).`;
+    }
+
+    initSlides();
+  </script>
+</body>
+</html>

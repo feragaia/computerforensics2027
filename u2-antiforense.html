@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contramedidas Anti-Forenses, Carving y Estegoanálisis | Informática Forense (E-IFOR-3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰ MENÚ</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-header">
+      <span class="brand-badge">CLAVE: E-IFOR-3 · 8° CUAT.</span>
+      <div class="brand-title">INFORMÁTICA FORENSE</div>
+      <div class="brand-subtitle">Ing. en Tecnologías de la Información e Innovación Digital (DGUTyP)</div>
+    </div>
+    <nav class="nav-section">
+      <div class="nav-group-title">PROGRAMA DE ASIGNATURA</div>
+<a href="index.html" class="nav-link ">[00] Encuadre y Programa</a>
+<div class="nav-group-title">UNIDAD I · FUNDAMENTOS Y PROCESOS</div>
+<a href="u1-fundamentos.html" class="nav-link ">[1.1] Concepto y Cibercrímenes</a>
+<a href="u1-roles-leyes.html" class="nav-link ">[1.2] Roles, Ética y Legislación</a>
+<a href="u1-fases-peritaje.html" class="nav-link ">[1.3] Fases y Peritaje Informático</a>
+<div class="nav-group-title">UNIDAD II · TÉCNICAS Y ANTI-FORENSE</div>
+<a href="u2-almacenamiento.html" class="nav-link ">[2.1] Almacenamiento y Archivos</a>
+<a href="u2-adquisicion.html" class="nav-link ">[2.2] Adquisición e Imagenología</a>
+<a href="u2-antiforense.html" class="nav-link active">[2.3] Contramedidas Anti-Forenses</a>
+<div class="nav-group-title">UNIDAD III · CASOS DE USO AVANZADOS</div>
+<a href="u3-sistemas.html" class="nav-link ">[3.1] Forense en Win, Linux y Mac</a>
+<a href="u3-redes-mail.html" class="nav-link ">[3.2] Redes, Web, Mail y Social</a>
+<a href="u3-cloud-iot.html" class="nav-link ">[3.3] Cloud Forensics e IoT</a>
+<div class="nav-group-title">RECURSOS Y BIBLIOGRAFÍA</div>
+<a href="herramientas-apa.html" class="nav-link ">[04] Herramientas y APA 7ª Ed.</a>
+
+    </nav>
+    <div class="sidebar-footer">
+      <div><span class="status-dot"></span>ISO/IEC 27037 · CNPP Art. 227</div>
+      <div style="margin-top:4px;">75 Horas Totales · 4.69 Créditos</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="top-bar">
+      <div class="breadcrumb">LABORATORIO FORENSE // <span>UNIDAD II // 2.3 CONTRAMEDIDAS ANTI-FORENSES</span></div>
+      <div class="meta-pills">
+        <span class="pill cyan">DGUTyP 2024</span>
+        <span class="pill">Saber: 30h | Saber Hacer: 45h</span>
+        <span class="pill">Modalidad Escolarizada</span>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <section class="page-hero">
+        <span class="hero-tag">UNIDAD II · TÉCNICAS Y HERRAMIENTAS PARA EL ANÁLISIS FORENSE</span>
+        <h1>Contramedidas Anti-Forenses, Carving y Estegoanálisis</h1>
+        <p>Identificación y neutralización de estrategias anti-forenses: file carving (foremost/scalpel), auditoría de contraseñas (Hashcat/John), esteganografía LSB, flujos ADS, áreas HPA/DCO, packers y malware fileless.</p>
+      </section>
+
+      <section class="slides-container" aria-label="Presentación en Diapositivas">
+        <div class="slides-toolbar">
+          <div class="slides-title-bar">▣ DIAPOSITIVAS DEL TEMA: Anti-Forense, File Carving, Esteganografía y Packers</div>
+          <div class="slides-controls">
+            <button class="slide-btn" id="prevSlide" onclick="changeSlide(-1)">◀ Anterior</button>
+            <span class="slide-counter" id="slideCounter">1 / 1</span>
+            <button class="slide-btn" id="nextSlide" onclick="changeSlide(1)">Siguiente ▶</button>
+          </div>
+        </div>
+        <div class="slide-viewport" id="slideViewport">
+          
+<div class="slide active">
+  <div class="slide-header">
+    <h2>Taxonomía de Técnicas Anti-Forenses</h2>
+    <span class="slide-number">DIAPOSITIVA 01 / 04</span>
+  </div>
+  <p>Las estrategias anti-forenses buscan impedir, entorpecer o invalidar probatoriamente el análisis digital:</p>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Categoría Anti-Forense</th>
+          <th>Mecanismo Técnico</th>
+          <th>Herramientas / Ejemplos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Destrucción / Borrado</strong></td>
+          <td>Sobrescritura segura de sectores para impedir el <em>file carving</em>.</td>
+          <td><code>shred</code>, Eraser, <code>srm</code>, <code>dd if=/dev/zero</code></td>
+        </tr>
+        <tr>
+          <td><strong>Ocultación de Datos</strong></td>
+          <td>Embebido en contenedores multimedia o estructuras ocultas del disco.</td>
+          <td>OpenPuff, Steghide, Flujos ADS en NTFS, HPA/DCO</td>
+        </tr>
+        <tr>
+          <td><strong>Alteración de Metadatos</strong></td>
+          <td>Modificación maliciosa de marcas de tiempo MACB (<em>Timestomping</em>).</td>
+          <td>Timestomp, Metasploit MACE</td>
+        </tr>
+        <tr>
+          <td><strong>Cifrado de Información</strong></td>
+          <td>Transformación criptográfica de volúmenes o archivos.</td>
+          <td>BitLocker, VeraCrypt, LUKS, GPG</td>
+        </tr>
+        <tr>
+          <td><strong>Minimización de Huella</strong></td>
+          <td>Ejecución exclusiva en RAM o borrado de bitácoras.</td>
+          <td>Rootkits, Malware Fileless, Log Wiping</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>File Carving y Auditoría de Contraseñas</h2>
+    <span class="slide-number">DIAPOSITIVA 02 / 04</span>
+  </div>
+  <div class="grid-2">
+    <div class="tech-card">
+      <h4>File Carving (Tallado de Archivos)</h4>
+      <p>Reconstruye archivos en el espacio no asignado buscando firmas binarias de encabezado (<em>header</em>) y pie (<em>footer</em>) sin depender de tablas MFT/FAT dañadas:</p>
+      <div class="terminal-box">
+        <span class="cmd">foremost -t jpeg,pdf,png,doc -i disco.dd -o recuperados/</span>
+      </div>
+    </div>
+    <div class="tech-card">
+      <h4>Ruptura de Contraseñas (Password Cracking)</h4>
+      <ul>
+        <li><strong>Fuerza Bruta:</strong> Prueba exhaustiva de combinaciones posibles.</li>
+        <li><strong>Diccionario:</strong> Uso de wordlists (<code>rockyou.txt</code>) con reglas de mutación.</li>
+        <li><strong>Tablas Rainbow:</strong> Cadenas precomputadas de hashes.</li>
+        <li><strong>Aceleración GPU:</strong> <strong>Hashcat</strong> y <strong>John the Ripper</strong> procesando miles de millones de hashes/seg.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Esteganografía y Ocultación en Estructuras del Sistema</h2>
+    <span class="slide-number">DIAPOSITIVA 03 / 04</span>
+  </div>
+  <ul>
+    <li><strong>Esteganografía (Método LSB - Least Significant Bit):</strong> Reemplaza el bit menos significativo de cada byte de color en imágenes (JPG/PNG) o audio (WAV) mediante herramientas como <strong>OpenPuff</strong> o <strong>Steghide</strong>. Se detecta con estegoanálisis estadístico de histogramas.</li>
+    <li><strong>Flujos Alternativos de Datos (ADS en NTFS):</strong> Permite asociar flujos ocultos a un archivo inofensivo (<code>archivo.txt:secreto.exe</code>) sin alterar el tamaño visible en el explorador.</li>
+    <li><strong>Áreas Ocultas de Disco (HPA y DCO):</strong> <em>Host Protected Area</em> y <em>Device Configuration Overlay</em> reservan sectores invisibles al SO; se inspeccionan con <code>hdparm</code> o <code>disk_sstat</code> (The Sleuth Kit).</li>
+    <li><strong>Falsificación de Extensiones:</strong> Renombrar <code>payload.exe</code> a <code>foto.jpg</code>; detectado por discrepancia de tipo MIME contra su Magic Number.</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Empaquetadores (Packers), Malware Fileless y Rootkits</h2>
+    <span class="slide-number">DIAPOSITIVA 04 / 04</span>
+  </div>
+  <div class="grid-2">
+    <div class="tech-card">
+      <h4>Packers y Desempaquetado (Unpacking)</h4>
+      <p>Herramientas como <strong>UPX</strong> comprimen y cifran el ejecutable alterando su Tabla de Direcciones de Importación (IAT). El perito ejecuta el binario en un depurador controlado (<strong>x64dbg, IDA Pro</strong>) para capturar el <em>Original Entry Point (OEP)</em> en memoria.</p>
+    </div>
+    <div class="tech-card">
+      <h4>Malware Fileless, Rootkits y Log Wiping</h4>
+      <p>El malware <em>fileless</em> inyecta código en procesos legítimos (<code>svchost.exe</code>, <code>lsass.exe</code>) sin tocar disco. Se contrarresta volcando la RAM y analizando con <strong>Volatility</strong>, además de usar <code>chkrootkit</code> / <code>rkhunter</code> y diarios de archivos.</p>
+    </div>
+  </div>
+</div>
+
+        </div>
+        <div class="slide-dots" id="slideDots"></div>
+      </section>
+
+      <section class="video-section">
+        <div class="section-heading">▶ Videografía de Apoyo y Demostraciones Forenses (YouTube)</div>
+        <p class="section-sub">Material audiovisual integrado conforme al programa de estudios para reforzar procedimientos técnicos y periciales.</p>
+        <div class="video-grid">
+          
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/Thadn0qPbMQ" title="Contramedidas Anti-Forenses" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Fundamentos de Análisis Forense y Recuperación de Evidencia</h4>
+      <p>Recurso audiovisual base sobre preservación e integridad frente a intentos de alteración.</p>
+    </div>
+    <a class="yt-external" href="https://youtu.be/Thadn0qPbMQ?si=gJIwHDzEzH5fhzlI" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/9h_H4w6Y9r0" title="File Carving y Esteganografía Forense" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Técnicas de File Carving con Foremost y Detección de Datos Ocultos</h4>
+      <p>Recuperación de archivos borrados en espacio no asignado y análisis de contenedores esteganográficos.</p>
+    </div>
+    <a class="yt-external" href="https://www.youtube.com/watch?v=9h_H4w6Y9r0" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="bottom-tri-section">
+        <div class="tri-header">
+          <h2>⚡ Evaluación y Transferencia del Aprendizaje</h2>
+        </div>
+        <div class="tri-grid">
+          <article class="tri-card clase">
+            <div>
+              <span class="tri-badge">01 · Actividades de Clase (Aula)</span>
+              
+<h3>Análisis de Caso Real: CERT-MX y Colonial Pipeline</h3>
+<p>Estudio comparativo de dos incidentes documentados en el manual:</p>
+<ul>
+  <li><strong>Colonial Pipeline (2021):</strong> Extracción de claves y reconstrucción MACB en RAM con Volatility tras ataque de ransomware DarkSide.</li>
+  <li><strong>Caso Bancario CDMX (CERT-MX):</strong> Detección de <em>Timestomp</em> y renombrado masivo de extensiones mediante Magic Numbers en Autopsy.</li>
+</ul>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Estudio de Caso</span>
+              <span>Dimensión Conceptual</span>
+            </div>
+          </article>
+
+          <article class="tri-card practica">
+            <div>
+              <span class="tri-badge">02 · Actividades de Práctica (Lab)</span>
+              
+<h3>Lab 2.3: Desafío Autónomo "evidencia_laptop.E01"</h3>
+<p>Resolver la cadena completa de ocultación anti-forense:</p>
+<ol>
+  <li>Detectar un archivo <code>.dll</code> en <code>System32</code> cuyo Magic Number sea <code>FF D8 FF E0</code> (JPEG).</li>
+  <li>Extraer el archivo oculto embebido mediante <strong>Steghide / OpenPuff</strong> (método LSB).</li>
+  <li>Romper la contraseña del ZIP extraído con <strong>John the Ripper / Hashcat</strong> usando <code>rockyou.txt</code>.</li>
+</ol>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Rúbrica / Cotejo</span>
+              <span>Saber Hacer</span>
+            </div>
+          </article>
+
+          <article class="tri-card examen">
+            <div>
+              <span class="tri-badge">03 · Examen y Autoevaluación</span>
+              
+<h3>Evaluación Rápida: Anti-Forense</h3>
+<div class="quiz-item">
+  <div class="quiz-q">1. ¿Qué técnica NTFS permite ocultar un ejecutable dentro de un archivo inocuo usando la sintaxis archivo.txt:secreto.exe?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u23_1" value="a"> Flujos Alternativos de Datos (ADS)</label>
+    <label><input type="radio" name="q_u23_1" value="b"> Device Configuration Overlay (DCO)</label>
+  </div>
+</div>
+<div class="quiz-item">
+  <div class="quiz-q">2. ¿En qué consiste el método LSB en esteganografía de imágenes?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u23_2" value="a"> Borra la tabla MFT del disco duro</label>
+    <label><input type="radio" name="q_u23_2" value="b"> Reemplaza el bit menos significativo de los píxeles por bits del archivo oculto</label>
+  </div>
+</div>
+<button class="quiz-btn" onclick="evaluateQuiz(this, ['a', 'b'])">Calificar Tema 2.3</button>
+<div class="quiz-result"></div>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Validación de Competencia</span>
+              <span>DGUTyP E-IFOR-3</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>Programa Educativo:</strong> Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital · Clave E-IFOR-3</div>
+      <div>Vigente a partir de Septiembre de 2024 · Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP)</div>
+    </footer>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('slideDots');
+    const counterEl = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    function initSlides() {
+      if (!slides.length) return;
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Ir a diapositiva ' + (idx + 1));
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+      updateSlideUI();
+    }
+
+    function changeSlide(dir) {
+      goToSlide(currentSlide + dir);
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      updateSlideUI();
+    }
+
+    function updateSlideUI() {
+      counterEl.textContent = (currentSlide + 1) + ' / ' + slides.length;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function evaluateQuiz(btn, correctAnswers) {
+      const card = btn.closest('.tri-card');
+      const questions = card.querySelectorAll('.quiz-item');
+      let score = 0;
+      questions.forEach((q, idx) => {
+        const selected = q.querySelector('input[type="radio"]:checked');
+        if (selected && selected.value === correctAnswers[idx]) {
+          score++;
+          q.style.borderColor = '#10b981';
+        } else {
+          q.style.borderColor = '#ef4444';
+        }
+      });
+      const res = card.querySelector('.quiz-result');
+      res.textContent = `Resultado: ${score} de ${questions.length} reactivos correctos (${Math.round((score/questions.length)*100)}%).`;
+    }
+
+    initSlides();
+  </script>
+</body>
+</html>

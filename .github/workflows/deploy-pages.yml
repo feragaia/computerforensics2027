@@ -1,0 +1,46 @@
+name: Despliegue Seguro en GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+# Principio de mínimo privilegio en GITHUB_TOKEN
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  audit-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Auditoría estática de seguridad (detección de patrones peligrosos)
+        run: |
+          if grep -rnE "eval\(|document\.write\(|innerHTML\s*=" assets/js/; then
+            echo "ERROR DE SEGURIDAD: Se detectaron funciones peligrosas en JS."
+            exit 1
+          fi
+          echo "Auditoría estática aprobada."
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaquetar artefacto estático
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

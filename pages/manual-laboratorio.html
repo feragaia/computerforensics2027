@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Portal académico de Informática Forense (Clave E-IFOR-3) - DGUTyP SEP">
+  <title>Manual de Laboratorio | Informática Forense (E-IFOR-3)</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="mobile-header">
+    <span class="badge-clave">E-IFOR-3 // FORENSE</span>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+      MENÚ [≡]
+    </button>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Navegación principal de la asignatura">
+    <div class="sidebar-header">
+      <span class="badge-clave">CLAVE: E-IFOR-3</span>
+      <h2 class="sidebar-title">Informática Forense</h2>
+      <p class="sidebar-subtitle">Ing. en Tecnologías de la Información e Innovación Digital · 8° Cuatrimestre</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Estructura Curricular</div>
+      <ul class="nav-list">
+        
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link">
+            <span class="nav-icon">[00]</span>
+            <span>Programa de Asignatura</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad1.html" class="nav-link">
+            <span class="nav-icon">[U1]</span>
+            <span>Unidad I: Fundamentos y Procesos</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad2.html" class="nav-link">
+            <span class="nav-icon">[U2]</span>
+            <span>Unidad II: Técnicas y Anti-Forense</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad3.html" class="nav-link">
+            <span class="nav-icon">[U3]</span>
+            <span>Unidad III: Casos de Uso y Nube/IoT</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/manual-laboratorio.html" class="nav-link active" aria-current="page">
+            <span class="nav-icon">[LB]</span>
+            <span>Manual de Laboratorio y Peritaje</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/seguridad-despliegue.html" class="nav-link">
+            <span class="nav-icon">[SC]</span>
+            <span>Seguridad y Despliegue GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="security-pill">● CSP STRICT &amp; NO-COOKIES</div>
+      <div>DGUTyP · SEP · Vigencia 2024</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="top-bar">
+      <div class="breadcrumb">root / e-ifor-3 / <span>pages/manual-laboratorio.html</span></div>
+      <div class="meta-tags">
+        <span class="tag">75 Horas Totales</span>
+        <span class="tag">4.69 Créditos</span>
+        <span class="tag">ISO/IEC 27037 · RFC 3227</span>
+      </div>
+    </div>
+
+    <main class="content-area">
+      
+<section class="unit-hero">
+  <h1>Manual Guiado Teórico-Práctico de Laboratorio y Peritaje</h1>
+  <p>
+    Guía técnica paso a paso para adquisición forense con FTK Imager y <code>dd/dcfldd</code>, recuperación de datos mediante <em>File Carving</em> (<code>foremost</code>), consultas SQL en navegadores y trazabilidad documental del Dictamen Pericial.
+  </p>
+</section>
+
+<section class="slides-section">
+  <div class="slides-toolbar">
+    <div class="slides-title">[COMANDOS &amp; PROCEDIMIENTOS] Referencia Rápida de Laboratorio</div>
+    <div class="slide-controls">
+      <button id="prevSlide" class="btn-slide" type="button">◄ Anterior</button>
+      <span id="slideCounter" class="slide-counter">Diapositiva 1 / 3</span>
+      <button id="nextSlide" class="btn-slide" type="button">Siguiente ►</button>
+    </div>
+  </div>
+  <div class="progress-bar-container"><div id="slideProgress" class="progress-bar-fill"></div></div>
+
+  <div class="slide-viewport">
+    <article class="slide active">
+      <div class="slide-header">
+        <h2>1. Adquisición Bit a Bit en Linux (dd y dcfldd)</h2>
+        <span class="slide-num">LAB 01 // ADQUISICIÓN</span>
+      </div>
+      <div class="code-block"># Duplicación bit a bit tradicional con manejo de sectores defectuosos
+sudo dd if=/dev/sdb of=/evidencias/disco_caso01.dd bs=64k status=progress conv=noerror,sync
+
+# Adquisición forense con cálculo simultáneo de SHA-256 y segmentación de 2GB
+sudo dcfldd if=/dev/sdb of=/evidencias/disco_caso01.dd hash=sha256 hashlog=/evidencias/dcfldd_hash.log split=2G splitformat=001
+
+# Verificación matemática de integridad
+sha256sum /evidencias/disco_caso01.dd &gt; /evidencias/hash_sha256.txt</div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>2. File Carving y Consulta SQLite en Historial Chrome</h2>
+        <span class="slide-num">LAB 02 // ANÁLISIS</span>
+      </div>
+      <div class="code-block"># Reconstrucción de archivos en espacio no asignado por firmas Magic Numbers
+sudo foremost -t jpeg,pdf,png,doc -i /evidencias/disco_caso01.dd -o /evidencias/recuperados_foremost/
+
+# Consulta SQL forense sobre base de datos History (Chrome/Edge)
+SELECT datetime(urls.last_visit_time/1000000-11644473600, 'unixepoch', 'localtime') AS Fecha_Visita,
+       urls.url AS URL_Visitada, urls.title AS Titulo, urls.visit_count AS Visitas
+FROM urls ORDER BY urls.last_visit_time DESC;</div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>3. Matriz de Trazabilidad: Fases Forenses vs. Dictamen Pericial</h2>
+        <span class="slide-num">LAB 03 // PERITAJE</span>
+      </div>
+      <div class="ascii-diagram">+-------------------------------------------------------------------------------------------------+
+|                                 DICTAMEN PERICIAL INFORMÁTICO                                   |
++-------------------------------------------------------------------------------------------------+
+| 1. Primera Respuesta   --&gt; Documentada en: Antecedentes, Estado Inicial de Equipos y Acta CC |
+| 2. Pre-Investigación   --&gt; Documentada en: Legalidad, Instrumental, Esterilización (Wiping)    |
+| 3. Investigación       --&gt; Documentada en: Operaciones Técnicas, Adquisición, Hash, Carving     |
+| 4. Post-Investigación  --&gt; Documentada en: Interpretación, Conclusiones y Resguardo de Medios  |
++-------------------------------------------------------------------------------------------------+</div>
+    </article>
+  </div>
+</section>
+
+<section class="media-section">
+  <h2>Catálogo de Herramientas Forenses Validadas (NIST CFTT)</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Herramienta</th>
+          <th>Función Forense</th>
+          <th>Licencia</th>
+          <th>Repositorio Oficial</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>FTK Imager</strong></td><td>Adquisición (.E01 / RAW) y volcado RAM</td><td>Freeware</td><td>accessdata.com/product-download</td></tr>
+        <tr><td><strong>Autopsy / TSK</strong></td><td>Suite integral de análisis y carving</td><td>Open Source</td><td>autopsy.com/download/</td></tr>
+        <tr><td><strong>CAINE Linux</strong></td><td>Distribución Live con bloqueador software</td><td>Open Source</td><td>caine-live.net</td></tr>
+        <tr><td><strong>Volatility Framework</strong></td><td>Análisis forense de memoria RAM</td><td>Open Source</td><td>volatilityfoundation.org</td></tr>
+        <tr><td><strong>Wireshark</strong></td><td>Inspección de tráfico de red .pcap</td><td>Open Source</td><td>wireshark.org</td></tr>
+        <tr><td><strong>Eraser (NIST 800-88)</strong></td><td>Esterilización segura (wiping) de medios</td><td>Open Source</td><td>eraser.heidi.ie</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+      Asignatura: Informática Forense (Clave E-IFOR-3) — Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP).
+      Entorno estático endurecido contra XSS, Clickjacking y fugas de metadatos.
+    </footer>
+  </div>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

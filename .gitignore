@@ -1,0 +1,14 @@
+# Archivos temporales y del sistema operativo
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Entornos y secretos (prevención de fugas de credenciales)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets/

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Portal académico de Informática Forense (Clave E-IFOR-3) - DGUTyP SEP">
+  <title>Unidad II: Técnicas y Herramientas | Informática Forense (E-IFOR-3)</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <header class="mobile-header">
+    <span class="badge-clave">E-IFOR-3 // FORENSE</span>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+      MENÚ [≡]
+    </button>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Navegación principal de la asignatura">
+    <div class="sidebar-header">
+      <span class="badge-clave">CLAVE: E-IFOR-3</span>
+      <h2 class="sidebar-title">Informática Forense</h2>
+      <p class="sidebar-subtitle">Ing. en Tecnologías de la Información e Innovación Digital · 8° Cuatrimestre</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Estructura Curricular</div>
+      <ul class="nav-list">
+        
+        <li class="nav-item">
+          <a href="../index.html" class="nav-link">
+            <span class="nav-icon">[00]</span>
+            <span>Programa de Asignatura</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad1.html" class="nav-link">
+            <span class="nav-icon">[U1]</span>
+            <span>Unidad I: Fundamentos y Procesos</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad2.html" class="nav-link active" aria-current="page">
+            <span class="nav-icon">[U2]</span>
+            <span>Unidad II: Técnicas y Anti-Forense</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/unidad3.html" class="nav-link">
+            <span class="nav-icon">[U3]</span>
+            <span>Unidad III: Casos de Uso y Nube/IoT</span>
+          </a>
+        </li>
+   <!--      <li class="nav-item">
+          <a href="../pages/manual-laboratorio.html" class="nav-link">
+            <span class="nav-icon">[LB]</span>
+            <span>Manual de Laboratorio y Peritaje</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../pages/seguridad-despliegue.html" class="nav-link">
+            <span class="nav-icon">[SC]</span>
+            <span>Seguridad y Despliegue GitHub</span>
+          </a>
+        </li> -->
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="security-pill">● CSP STRICT &amp; NO-COOKIES</div>
+      <div>DGUTyP · SEP · Vigencia 2024</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="top-bar">
+      <div class="breadcrumb">root / e-ifor-3 / <span>pages/unidad2.html</span></div>
+      <div class="meta-tags">
+        <span class="tag">75 Horas Totales</span>
+        <span class="tag">4.69 Créditos</span>
+        <span class="tag">ISO/IEC 27037 · RFC 3227</span>
+      </div>
+    </div>
+
+    <main class="content-area">
+      
+<section class="unit-hero">
+  <h1>Unidad II: Técnicas y Herramientas para el Análisis Forense</h1>
+  <p>
+    <strong>Propósito esperado:</strong> El estudiante implementará las técnicas y herramientas para el análisis forense para recuperar datos y contrarrestar estrategias anti-forenses (DGUTyP, 2024).
+  </p>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Horas del Saber</div><div class="kpi-value">8 Horas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Horas del Saber Hacer</div><div class="kpi-value">12 Horas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Tiempo Total</div><div class="kpi-value">20 Horas</div></div>
+    <div class="kpi-card"><div class="kpi-label">Evaluación</div><div class="kpi-value">Estudio de Caso + Rúbrica</div></div>
+  </div>
+</section>
+
+<section class="slides-section" aria-label="Diapositivas de la Unidad II">
+  <div class="slides-toolbar">
+    <div class="slides-title">[SLIDE-DECK] Unidad II — Almacenamiento, Adquisición y Anti-Forense</div>
+    <div class="slide-controls">
+      <button id="prevSlide" class="btn-slide" type="button">◄ Anterior</button>
+      <span id="slideCounter" class="slide-counter">Diapositiva 1 / 5</span>
+      <button id="nextSlide" class="btn-slide" type="button">Siguiente ►</button>
+    </div>
+  </div>
+  <div class="progress-bar-container"><div id="slideProgress" class="progress-bar-fill"></div></div>
+
+  <div class="slide-viewport">
+    <article class="slide active">
+      <div class="slide-header">
+        <h2>Tema 1.1: Arquitectura HDD vs. SSD y Particionado MBR vs. GPT</h2>
+        <span class="slide-num">DIAPOSITIVA 1 / 5</span>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>HDD (Disco Mecánico)</th>
+              <th>SSD (Estado Sólido NAND)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Modificación de datos</strong></td>
+              <td>Pasiva (solo por escritura explícita)</td>
+              <td>Activa (rutinas internas TRIM y Garbage Collection)</td>
+            </tr>
+            <tr>
+              <td><strong>Comportamiento Hash</strong></td>
+              <td>Constante sin escritura externa</td>
+              <td>Variable aun estando solo energizado</td>
+            </tr>
+            <tr>
+              <td><strong>Procedimiento Forense</strong></td>
+              <td>Clonado bit a bit / Imagen RAW (.dd)</td>
+              <td>Imagen física inmediata o clonado a HDD para congelar estado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>MBR vs. GPT:</strong> MBR (Sector 0, 512 bytes: 446 bootstrap + 64 tabla de 4 particiones + <code>0x55AA</code>, máx. 2 TB) vs. GPT (UEFI, GUID 128 bits, hasta 128 particiones, Protective MBR y cabecera de respaldo al final del disco).</p>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 1.2 y 1.3: Arranque y Sistemas de Archivos (NTFS, ext4, APFS)</h2>
+        <span class="slide-num">DIAPOSITIVA 2 / 5</span>
+      </div>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>NTFS (Windows)</h3>
+          <ul>
+            <li><strong>$MFT:</strong> Registros de 1024 bytes. Atributos <code>0x10</code> ($STANDARD_INFORMATION), <code>0x30</code> ($FILE_NAME) y <code>0x80</code> ($DATA residente &lt;700B o no residente).</li>
+            <li><strong>Metasistema:</strong> <code>$MFTMirr</code>, <code>$LogFile</code>, <code>$Bitmap</code>.</li>
+          </ul>
+        </div>
+        <div class="slide-box">
+          <h3>ext4 (Linux) y APFS (macOS)</h3>
+          <ul>
+            <li><strong>ext4:</strong> Superbloque redundante, Tabla de Inodos (12 punteros directos + indirectos simple, doble y triple) y Journaling.</li>
+            <li><strong>Slack vs. Unallocated:</strong> <em>Slack space</em> (espacio sobrante del último clúster) vs. <em>Unallocated</em> (sectores libres para carving).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 1.4: Endianness, Magic Numbers y Formatos Forenses</h2>
+        <span class="slide-num">DIAPOSITIVA 3 / 5</span>
+      </div>
+      <p><strong>Little-Endian (x86/x64):</strong> <code>0x12345678</code> se almacena como <code>78 56 34 12</code>. <strong>Big-Endian (Red):</strong> <code>12 34 56 78</code>.</p>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de Archivo</th>
+              <th>Extensiones</th>
+              <th>Firma Hexadecimal (Magic Number Header)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>JPEG</td><td>.jpg, .jpeg</td><td><code>FF D8 FF E0</code> / <code>FF D8 FF E1</code></td></tr>
+            <tr><td>PDF</td><td>.pdf</td><td><code>25 50 44 46</code> (%PDF)</td></tr>
+            <tr><td>Ejecutable Windows</td><td>.exe, .dll</td><td><code>4D 5A</code> (MZ)</td></tr>
+            <tr><td>ZIP / Office OpenXML</td><td>.zip, .docx, .xlsx</td><td><code>50 4B 03 04</code> (PK..)</td></tr>
+            <tr><td>Imagen Forense EnCase</td><td>.E01</td><td><code>45 56 46 09 0D 0A 00 00</code> (EVF..)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 2: Adquisición Estática/En Vivo, Wiping y Hash</h2>
+        <span class="slide-num">DIAPOSITIVA 4 / 5</span>
+      </div>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>Modalidades de Adquisición</h3>
+          <ul>
+            <li><strong>Estática (Post-Mortem):</strong> Equipo apagado, extracción de disco y conexión mediante bloqueador por hardware (Tableau/WiebeTech).</li>
+            <li><strong>En Vivo (Live):</strong> Equipo encendido cuando hay cifrado activo (BitLocker, VeraCrypt, LUKS) cuya clave reside en RAM.</li>
+          </ul>
+        </div>
+        <div class="slide-box">
+          <h3>Preparación y Verificación</h3>
+          <ul>
+            <li><strong>Esterilización (NIST SP 800-88):</strong> Borrado con ceros (<code>0x00</code>) del disco destino antes de alojar evidencias.</li>
+            <li><strong>Coincidencia Criptográfica:</strong> Hash MD5 / SHA-256 idéntico entre medio origen e imagen (RAW, E01 o AFF).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide">
+      <div class="slide-header">
+        <h2>Tema 3: Contramedidas Ante Estrategias Anti-Forenses</h2>
+        <span class="slide-num">DIAPOSITIVA 5 / 5</span>
+      </div>
+      <div class="slide-grid">
+        <div class="slide-box">
+          <h3>Ocultación y Ofuscación</h3>
+          <ul>
+            <li><strong>Esteganografía (LSB):</strong> Ocultamiento en imágenes/audio (OpenPuff, Steghide); detección por histogramas.</li>
+            <li><strong>NTFS ADS y HPA/DCO:</strong> Flujos alternativos (<code>archivo.txt:oculto.exe</code>) y áreas ocultas de disco (<code>hdparm</code> / <code>disk_sstat</code>).</li>
+            <li><strong>MIME Mismatch y Timestomping:</strong> Comparación de extensión vs. Magic Number y cotejo entre <code>$STANDARD_INFORMATION</code> y <code>$FILE_NAME</code>.</li>
+          </ul>
+        </div>
+        <div class="slide-box">
+          <h3>Cifrado, Packers y Fileless</h3>
+          <ul>
+            <li><strong>Password Cracking:</strong> Fuerza bruta, diccionario (<code>rockyou.txt</code>), Rainbow Tables y aceleración GPU (Hashcat, John the Ripper).</li>
+            <li><strong>Packers (UPX) y Malware Fileless:</strong> Desempaquetado hacia OEP (x64dbg) y análisis de inyecciones en RAM con Volatility.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="media-section">
+  <h2>Videografía y Herramientas Oficiales — Unidad II</h2>
+  <p>Integración audiovisual de apoyo y catálogo de utilidades validadas por NIST CFTT para laboratorio.</p>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/Thadn0qPbMQ"
+          title="Adquisición Forense y Análisis de Evidencia"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-info">
+        <h3>Metodología de Adquisición y Preservación Digital</h3>
+        <p>Referencia audiovisual para duplicación bit a bit, verificación hash y contramedidas anti-forenses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bottom-triad-header">
+  <h2>[ACTIVIDADES DE APRENDIZAJE Y EVALUACIÓN — UNIDAD II]</h2>
+</div>
+
+<section class="triad-grid">
+  <article class="triad-col col-clase">
+    <div class="triad-header">
+      <span class="triad-badge">01 // EN AULA</span>
+      <h3>Actividades de Clase</h3>
+    </div>
+    <div class="triad-body">
+      <h4>Análisis de Casos Reales</h4>
+      <ul>
+        <li><strong>Caso Colonial Pipeline (2021):</strong> Extracción de RAM en vivo con Volatility para recuperar claves y reconstruir línea de tiempo MACB.</li>
+        <li><strong>Caso Financiero CERT-MX:</strong> Detección de <em>Log Wiping</em>, renombrado masivo de extensiones y alteración con <em>Timestomp</em> usando bloqueadores Tableau.</li>
+      </ul>
+      <h4>Tabla de Firmas Hexadecimales</h4>
+      <p>Identificación manual de encabezados binarios frente a extensiones falsificadas.</p>
+    </div>
+  </article>
+
+  <article class="triad-col col-practica">
+    <div class="triad-header">
+      <span class="triad-badge">02 // LABORATORIO</span>
+      <h3>Actividades de Práctica</h3>
+    </div>
+    <div class="triad-body">
+      <h4>Práctica Guiada: "TechSolutions S.A."</h4>
+      <ol>
+        <li>Identificar dispositivo con <code>sudo fdisk -l</code> y desmontar con <code>umount</code>.</li>
+        <li>Adquirir imagen con <code>dcfldd if=/dev/sdb of=evidencia.dd hash=sha256</code>.</li>
+        <li>Ejecutar carving: <code>foremost -t jpg,pdf,zip -i evidencia.dd -o recuperado/</code>.</li>
+      </ol>
+      <h4>Actividad Autónoma: <code>evidencia_laptop.E01</code></h4>
+      <p>Detectar archivo <code>.dll</code> con firma JPEG (<code>FF D8 FF E0</code>), extraer payload oculto con Steghide/OpenPuff, auditar contraseña con Hashcat/John y emitir peritaje UNE 197010.</p>
+    </div>
+  </article>
+
+  <article class="triad-col col-examen">
+    <div class="triad-header">
+      <span class="triad-badge">03 // EXAMEN UNIDAD II</span>
+      <h3>Evaluación Técnica</h3>
+    </div>
+    <div class="triad-body">
+      <form id="unitQuizForm">
+        <div class="quiz-item" data-answer="a">
+          <div class="quiz-question">1. ¿Por qué cambia el hash de un SSD energizado sin intervención del perito?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> Por rutinas internas de firmware TRIM y Garbage Collection</label>
+            <label><input type="radio" name="q1" value="b"> Porque el formato GPT recalcula el MBR cada minuto</label>
+            <label><input type="radio" name="q1" value="c"> Por conversión automática de Little-Endian a Big-Endian</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="c">
+          <div class="quiz-question">2. Un archivo llamado reporte.pdf inicia con los bytes 4D 5A. ¿Qué indica?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> Es un documento PDF cifrado con AES-256</label>
+            <label><input type="radio" name="q2" value="b"> Es una imagen forense en formato EnCase E01</label>
+            <label><input type="radio" name="q2" value="c"> Discrepancia MIME: en realidad es un ejecutable Windows (.exe/.dll)</label>
+          </div>
+        </div>
+
+        <div class="quiz-item" data-answer="b">
+          <div class="quiz-question">3. ¿Qué característica de NTFS permite ocultar un binario en archivo.txt:oculto.exe?</div>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> Slack Space de clúster</label>
+            <label><input type="radio" name="q3" value="b"> Flujos Alternativos de Datos (ADS - Alternate Data Streams)</label>
+            <label><input type="radio" name="q3" value="c"> Device Configuration Overlay (DCO)</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-eval">Calificar Unidad II</button>
+        <div id="quizResult" class="quiz-result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </article>
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+      Asignatura: Informática Forense (Clave E-IFOR-3) — Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP).
+      Entorno estático endurecido contra XSS, Clickjacking y fugas de metadatos.
+    </footer>
+  </div>
+
+  <script src="../assets/js/app.js" defer></script>
+</body>
+</html>

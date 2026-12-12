@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis Forense en Redes, Web, Correo y Redes Sociales | Informática Forense (E-IFOR-3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰ MENÚ</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-header">
+      <span class="brand-badge">CLAVE: E-IFOR-3 · 8° CUAT.</span>
+      <div class="brand-title">INFORMÁTICA FORENSE</div>
+      <div class="brand-subtitle">Ing. en Tecnologías de la Información e Innovación Digital (DGUTyP)</div>
+    </div>
+    <nav class="nav-section">
+      <div class="nav-group-title">PROGRAMA DE ASIGNATURA</div>
+<a href="index.html" class="nav-link ">[00] Encuadre y Programa</a>
+<div class="nav-group-title">UNIDAD I · FUNDAMENTOS Y PROCESOS</div>
+<a href="u1-fundamentos.html" class="nav-link ">[1.1] Concepto y Cibercrímenes</a>
+<a href="u1-roles-leyes.html" class="nav-link ">[1.2] Roles, Ética y Legislación</a>
+<a href="u1-fases-peritaje.html" class="nav-link ">[1.3] Fases y Peritaje Informático</a>
+<div class="nav-group-title">UNIDAD II · TÉCNICAS Y ANTI-FORENSE</div>
+<a href="u2-almacenamiento.html" class="nav-link ">[2.1] Almacenamiento y Archivos</a>
+<a href="u2-adquisicion.html" class="nav-link ">[2.2] Adquisición e Imagenología</a>
+<a href="u2-antiforense.html" class="nav-link ">[2.3] Contramedidas Anti-Forenses</a>
+<div class="nav-group-title">UNIDAD III · CASOS DE USO AVANZADOS</div>
+<a href="u3-sistemas.html" class="nav-link ">[3.1] Forense en Win, Linux y Mac</a>
+<a href="u3-redes-mail.html" class="nav-link active">[3.2] Redes, Web, Mail y Social</a>
+<a href="u3-cloud-iot.html" class="nav-link ">[3.3] Cloud Forensics e IoT</a>
+<div class="nav-group-title">RECURSOS Y BIBLIOGRAFÍA</div>
+<a href="herramientas-apa.html" class="nav-link ">[04] Herramientas y APA 7ª Ed.</a>
+
+    </nav>
+    <div class="sidebar-footer">
+      <div><span class="status-dot"></span>ISO/IEC 27037 · CNPP Art. 227</div>
+      <div style="margin-top:4px;">75 Horas Totales · 4.69 Créditos</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="top-bar">
+      <div class="breadcrumb">LABORATORIO FORENSE // <span>UNIDAD III // 3.2 FORENSE EN REDES, WEB, CORREO Y REDES SOCIALES</span></div>
+      <div class="meta-pills">
+        <span class="pill cyan">DGUTyP 2024</span>
+        <span class="pill">Saber: 30h | Saber Hacer: 45h</span>
+        <span class="pill">Modalidad Escolarizada</span>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <section class="page-hero">
+        <span class="hero-tag">UNIDAD III · CASOS DE USO MULTIPLATAFORMA</span>
+        <h1>Análisis Forense en Redes, Web, Correo y Redes Sociales</h1>
+        <p>Análisis forense en tiempo real y postmortem (.pcap), correlación SIEM e IoCs, filtros Wireshark para tráfico alámbrico/Wi-Fi, trazabilidad de cabeceras de correo (SPF/DKIM/DMARC) y preservación en medios sociales.</p>
+      </section>
+
+      <section class="slides-container" aria-label="Presentación en Diapositivas">
+        <div class="slides-toolbar">
+          <div class="slides-title-bar">▣ DIAPOSITIVAS DEL TEMA: Wireshark (.pcap), Cabeceras Email y Redes Sociales</div>
+          <div class="slides-controls">
+            <button class="slide-btn" id="prevSlide" onclick="changeSlide(-1)">◀ Anterior</button>
+            <span class="slide-counter" id="slideCounter">1 / 1</span>
+            <button class="slide-btn" id="nextSlide" onclick="changeSlide(1)">Siguiente ▶</button>
+          </div>
+        </div>
+        <div class="slide-viewport" id="slideViewport">
+          
+<div class="slide active">
+  <div class="slide-header">
+    <h2>Network Forensics: Captura en Vivo y Análisis Postmortem</h2>
+    <span class="slide-number">DIAPOSITIVA 01 / 04</span>
+  </div>
+  <div class="grid-2">
+    <div class="tech-card">
+      <h4>Modalidades de Captura de Red</h4>
+      <ul>
+        <li><strong>Live Capture:</strong> Inspección continua en interfaces o puertos espejo (SPAN/Mirroring) mediante <strong>Wireshark, TShark o tcpdump</strong>.</li>
+        <li><strong>Análisis Postmortem:</strong> Examen retrospectivo de archivos <code>.pcap</code> / <code>.pcapng</code> junto con logs de firewalls, proxies e IDS.</li>
+        <li><strong>Evidencia de Red:</strong> Tablas ARP, asignaciones DHCP, registros DNS (en reposo) y paquetes IP/TCP/UDP/HTTP (en tránsito).</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <h4>Correlación SIEM e IoCs</h4>
+      <ul>
+        <li><strong>Correlación Temporal:</strong> Sincronización de múltiples fuentes mediante reloj maestro <strong>NTP UTC</strong> en plataformas SIEM (Splunk, Elastic SIEM, Wazuh).</li>
+        <li><strong>Indicadores de Compromiso (IoCs):</strong> IPs maliciosas, dominios C2, hashes SHA-256 y firmas de tráfico anómalo.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Identificación de Incidentes en Tráfico Alámbrico e Inalámbrico</h2>
+    <span class="slide-number">DIAPOSITIVA 02 / 04</span>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Incidente / Vector</th>
+          <th>Comportamiento Técnico</th>
+          <th>Filtro Forense en Wireshark</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>TCP SYN Flood (DoS)</strong></td>
+          <td>Avalancha de paquetes con bandera SYN (0x002) sin completar el saludo de tres vías.</td>
+          <td><code>tcp.flags.syn == 1 and tcp.flags.ack == 0</code></td>
+        </tr>
+        <tr>
+          <td><strong>Escaneo de Puertos</strong></td>
+          <td>Secuencia rápida de peticiones SYN hacia múltiples puertos consecutivos.</td>
+          <td><code>tcp.flags.syn == 1</code></td>
+        </tr>
+        <tr>
+          <td><strong>Wi-Fi Deauthentication</strong></td>
+          <td>Tramas de gestión 802.11 suplantando la MAC del AP para desconectar clientes.</td>
+          <td><code>wlan.fc.type_subtype == 0x000c</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Análisis Forense de Correo Electrónico (Email Forensics)</h2>
+    <span class="slide-number">DIAPOSITIVA 03 / 04</span>
+  </div>
+  <div class="grid-2">
+    <div class="tech-card">
+      <h4>Arquitectura de Mensajería</h4>
+      <ul>
+        <li><strong>MUA (Mail User Agent):</strong> Cliente de usuario (Outlook, Thunderbird).</li>
+        <li><strong>MTA (Mail Transfer Agent):</strong> Servidor de enrutamiento vía protocolo <strong>SMTP</strong> (puertos 25, 587, 465).</li>
+        <li><strong>MDA / Recuperación:</strong> Entrega en buzón mediante <strong>POP3</strong> (110/995) e <strong>IMAP</strong> (143/993).</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <h4>Análisis de Cabeceras y Autenticación</h4>
+      <ul>
+        <li><strong>Orden Inverso:</strong> Las cabeceras se leen de <em>abajo hacia arriba</em>; la etiqueta <code>Received:</code> inferior indica el nodo real de origen.</li>
+        <li><strong>Validación Criptográfica:</strong> Verificación de registros <strong>SPF, DKIM y DMARC</strong> para detectar <em>spoofing</em>.</li>
+        <li><strong>Formatos de Buzón:</strong> <code>.pst / .ost</code>, <code>.mbox</code> y <code>.eml</code> (RFC 822).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Análisis Forense en Medios Electrónicos Sociales</h2>
+    <span class="slide-number">DIAPOSITIVA 04 / 04</span>
+  </div>
+  <p>La investigación en plataformas sociales (Meta, X, WhatsApp, LinkedIn) exige rigor técnico para evitar la impugnación de capturas de pantalla simples:</p>
+  <ul>
+    <li><strong>Preservación de Evidencia Pública:</strong> Captura integral del código fuente HTML, metadatos de red, objetos multimedia, sellado de tiempo y hash SHA-256 mediante suites como <strong>X1 Social Discovery</strong>.</li>
+    <li><strong>Cooperación Judicial Internacional:</strong> Tramitación de asistencias legales mutuas (MLA), órdenes de preservación y divulgación de emergencia bajo el <strong>Convenio de Budapest</strong> y el <strong>Proyecto SIRIUS de EUROPOL</strong>.</li>
+  </ul>
+</div>
+
+        </div>
+        <div class="slide-dots" id="slideDots"></div>
+      </section>
+
+      <section class="video-section">
+        <div class="section-heading">▶ Videografía de Apoyo y Demostraciones Forenses (YouTube)</div>
+        <p class="section-sub">Material audiovisual integrado conforme al programa de estudios para reforzar procedimientos técnicos y periciales.</p>
+        <div class="video-grid">
+          
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/Thadn0qPbMQ" title="Network Forensics y Evidencia Digital" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Fundamentos de Network Forensics y Prueba Digital</h4>
+      <p>Recurso de referencia del programa sobre el estudio científico de la evidencia en redes.</p>
+    </div>
+    <a class="yt-external" href="https://youtu.be/Thadn0qPbMQ?si=gJIwHDzEzH5fhzlI" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/TkCSr30UojM" title="Análisis Forense de Paquetes con Wireshark" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Inspección de Capturas .PCAP y Detección de Ataques en Wireshark</h4>
+      <p>Aplicación de filtros forenses TCP/Wi-Fi y reconstrucción de flujos HTTP/SMTP en capturas de red.</p>
+    </div>
+    <a class="yt-external" href="https://www.youtube.com/watch?v=TkCSr30UojM" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="bottom-tri-section">
+        <div class="tri-header">
+          <h2>⚡ Evaluación y Transferencia del Aprendizaje</h2>
+        </div>
+        <div class="tri-grid">
+          <article class="tri-card clase">
+            <div>
+              <span class="tri-badge">01 · Actividades de Clase (Aula)</span>
+              
+<h3>Auditoría de Cabeceras de Correo (Phishing)</h3>
+<p>Inspección en aula de un correo electrónico fraudulento en formato <code>.eml</code>:</p>
+<ul>
+  <li>Trazar la ruta de servidores MTA leyendo las etiquetas <code>Received:</code> en orden cronológico inverso.</li>
+  <li>Comprobar fallos de validación en los mecanismos <strong>SPF, DKIM y DMARC</strong> frente a una dirección <code>From:</code> suplantada.</li>
+</ul>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Estudio de Caso</span>
+              <span>Dimensión Conceptual</span>
+            </div>
+          </article>
+
+          <article class="tri-card practica">
+            <div>
+              <span class="tri-badge">02 · Actividades de Práctica (Lab)</span>
+              
+<h3>Lab 3.2: Análisis de Tráfico Anómalo (.PCAP)</h3>
+<p>Sobre la captura de red del caso integrado en Wireshark:</p>
+<ol>
+  <li>Aplicar <code>tcp.flags.syn == 1 and tcp.flags.ack == 0</code> para aislar ráfagas de escaneo o inundación SYN.</li>
+  <li>Filtrar tramas inalámbricas <code>wlan.fc.type_subtype == 0x000c</code> para detectar ataques de desautenticación.</li>
+  <li>Reconstruir el flujo TCP (<em>Follow TCP Stream</em>) de una inyección web maliciosa.</li>
+</ol>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Rúbrica / Cotejo</span>
+              <span>Saber Hacer</span>
+            </div>
+          </article>
+
+          <article class="tri-card examen">
+            <div>
+              <span class="tri-badge">03 · Examen y Autoevaluación</span>
+              
+<h3>Evaluación Rápida: Redes y Correo</h3>
+<div class="quiz-item">
+  <div class="quiz-q">1. ¿En qué orden se analizan las etiquetas Received: dentro de la cabecera de un correo electrónico?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u32_1" value="a"> Cronológico inverso (de abajo hacia arriba)</label>
+    <label><input type="radio" name="q_u32_1" value="b"> Cronológico directo (de arriba hacia abajo)</label>
+  </div>
+</div>
+<div class="quiz-item">
+  <div class="quiz-q">2. ¿Qué filtro de Wireshark detecta tramas inalámbricas de desautenticación 802.11?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u32_2" value="a"> tcp.flags.syn == 1</label>
+    <label><input type="radio" name="q_u32_2" value="b"> wlan.fc.type_subtype == 0x000c</label>
+  </div>
+</div>
+<button class="quiz-btn" onclick="evaluateQuiz(this, ['a', 'b'])">Calificar Tema 3.2</button>
+<div class="quiz-result"></div>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Validación de Competencia</span>
+              <span>DGUTyP E-IFOR-3</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>Programa Educativo:</strong> Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital · Clave E-IFOR-3</div>
+      <div>Vigente a partir de Septiembre de 2024 · Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP)</div>
+    </footer>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('slideDots');
+    const counterEl = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    function initSlides() {
+      if (!slides.length) return;
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Ir a diapositiva ' + (idx + 1));
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+      updateSlideUI();
+    }
+
+    function changeSlide(dir) {
+      goToSlide(currentSlide + dir);
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      updateSlideUI();
+    }
+
+    function updateSlideUI() {
+      counterEl.textContent = (currentSlide + 1) + ' / ' + slides.length;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function evaluateQuiz(btn, correctAnswers) {
+      const card = btn.closest('.tri-card');
+      const questions = card.querySelectorAll('.quiz-item');
+      let score = 0;
+      questions.forEach((q, idx) => {
+        const selected = q.querySelector('input[type="radio"]:checked');
+        if (selected && selected.value === correctAnswers[idx]) {
+          score++;
+          q.style.borderColor = '#10b981';
+        } else {
+          q.style.borderColor = '#ef4444';
+        }
+      });
+      const res = card.querySelector('.quiz-result');
+      res.textContent = `Resultado: ${score} de ${questions.length} reactivos correctos (${Math.round((score/questions.length)*100)}%).`;
+    }
+
+    initSlides();
+  </script>
+</body>
+</html>

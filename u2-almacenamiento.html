@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unidades de Almacenamiento, Arranque y Sistemas de Archivos | Informática Forense (E-IFOR-3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰ MENÚ</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-header">
+      <span class="brand-badge">CLAVE: E-IFOR-3 · 8° CUAT.</span>
+      <div class="brand-title">INFORMÁTICA FORENSE</div>
+      <div class="brand-subtitle">Ing. en Tecnologías de la Información e Innovación Digital (DGUTyP)</div>
+    </div>
+    <nav class="nav-section">
+      <div class="nav-group-title">PROGRAMA DE ASIGNATURA</div>
+<a href="index.html" class="nav-link ">[00] Encuadre y Programa</a>
+<div class="nav-group-title">UNIDAD I · FUNDAMENTOS Y PROCESOS</div>
+<a href="u1-fundamentos.html" class="nav-link ">[1.1] Concepto y Cibercrímenes</a>
+<a href="u1-roles-leyes.html" class="nav-link ">[1.2] Roles, Ética y Legislación</a>
+<a href="u1-fases-peritaje.html" class="nav-link ">[1.3] Fases y Peritaje Informático</a>
+<div class="nav-group-title">UNIDAD II · TÉCNICAS Y ANTI-FORENSE</div>
+<a href="u2-almacenamiento.html" class="nav-link active">[2.1] Almacenamiento y Archivos</a>
+<a href="u2-adquisicion.html" class="nav-link ">[2.2] Adquisición e Imagenología</a>
+<a href="u2-antiforense.html" class="nav-link ">[2.3] Contramedidas Anti-Forenses</a>
+<div class="nav-group-title">UNIDAD III · CASOS DE USO AVANZADOS</div>
+<a href="u3-sistemas.html" class="nav-link ">[3.1] Forense en Win, Linux y Mac</a>
+<a href="u3-redes-mail.html" class="nav-link ">[3.2] Redes, Web, Mail y Social</a>
+<a href="u3-cloud-iot.html" class="nav-link ">[3.3] Cloud Forensics e IoT</a>
+<div class="nav-group-title">RECURSOS Y BIBLIOGRAFÍA</div>
+<a href="herramientas-apa.html" class="nav-link ">[04] Herramientas y APA 7ª Ed.</a>
+
+    </nav>
+    <div class="sidebar-footer">
+      <div><span class="status-dot"></span>ISO/IEC 27037 · CNPP Art. 227</div>
+      <div style="margin-top:4px;">75 Horas Totales · 4.69 Créditos</div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="top-bar">
+      <div class="breadcrumb">LABORATORIO FORENSE // <span>UNIDAD II // 2.1 ALMACENAMIENTO Y SISTEMAS DE ARCHIVOS</span></div>
+      <div class="meta-pills">
+        <span class="pill cyan">DGUTyP 2024</span>
+        <span class="pill">Saber: 30h | Saber Hacer: 45h</span>
+        <span class="pill">Modalidad Escolarizada</span>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <section class="page-hero">
+        <span class="hero-tag">UNIDAD II · TÉCNICAS Y HERRAMIENTAS PARA EL ANÁLISIS FORENSE (20 HRS)</span>
+        <h1>Unidades de Almacenamiento, Arranque y Sistemas de Archivos</h1>
+        <p>Arquitectura física HDD vs. SSD (impacto de TRIM y Garbage Collection), particionado MBR/GPT, proceso de arranque en Windows, Linux y macOS, análisis interno de NTFS/ext4 y Magic Numbers.</p>
+      </section>
+
+      <section class="slides-container" aria-label="Presentación en Diapositivas">
+        <div class="slides-toolbar">
+          <div class="slides-title-bar">▣ DIAPOSITIVAS DEL TEMA: HDD/SSD, MBR/GPT, NTFS/ext4 y Magic Numbers</div>
+          <div class="slides-controls">
+            <button class="slide-btn" id="prevSlide" onclick="changeSlide(-1)">◀ Anterior</button>
+            <span class="slide-counter" id="slideCounter">1 / 1</span>
+            <button class="slide-btn" id="nextSlide" onclick="changeSlide(1)">Siguiente ▶</button>
+          </div>
+        </div>
+        <div class="slide-viewport" id="slideViewport">
+          
+<div class="slide active">
+  <div class="slide-header">
+    <h2>Arquitectura Física: Discos HDD vs. SSD y Factor TRIM</h2>
+    <span class="slide-number">DIAPOSITIVA 01 / 04</span>
+  </div>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Dimensión Técnica</th>
+          <th>HDD (Disco Mecánico)</th>
+          <th>SSD (Unidad de Estado Sólido)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Mecanismo Físico</strong></td>
+          <td>Platos magnéticos giratorios, pistas, cilindros y sectores (512B / 4096B).</td>
+          <td>Celdas de memoria Flash NAND no volátiles y controlador NVMe/SATA.</td>
+        </tr>
+        <tr>
+          <td><strong>Modificación de Datos</strong></td>
+          <td>Pasiva (solo ocurre ante una instrucción explícita de escritura).</td>
+          <td>Activa (rutinas autónomas de firmware <strong>TRIM</strong> y <strong>Garbage Collection</strong>).</td>
+        </tr>
+        <tr>
+          <td><strong>Comportamiento del Hash</strong></td>
+          <td>Constante mientras no exista escritura externa.</td>
+          <td>Variable aun con el dispositivo únicamente energizado sin escritura.</td>
+        </tr>
+        <tr>
+          <td><strong>Procedimiento Forense</strong></td>
+          <td>Clonado bit a bit / Imagen RAW (.dd) o E01.</td>
+          <td>Imagen física inmediata o clonado hacia medio mecánico HDD para congelar estado.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Estructura Lógica: MBR vs. GPT y Proceso de Arranque</h2>
+    <span class="slide-number">DIAPOSITIVA 02 / 04</span>
+  </div>
+  <div class="grid-2">
+    <div class="tech-card">
+      <h4>MBR vs. GPT</h4>
+      <ul>
+        <li><strong>MBR (Sector 0, 512 bytes):</strong> 446B Bootstrap + 64B Tabla de Particiones (máx. 4 primarias) + 2B firma <code>0x55AA</code>. Límite: <strong>2 TB</strong>.</li>
+        <li><strong>GPT (UEFI):</strong> Identificadores GUID de 128 bits, hasta 128 particiones primarias, límite de 9.4 ZB, <em>Protective MBR</em> y respaldo al final del disco.</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <h4>Secuencia de Arranque por SO</h4>
+      <ul>
+        <li><strong>Windows:</strong> BIOS/UEFI → MBR/ESP → <code>bootmgr</code> / <code>bootmgfw.efi</code> → <code>winload.exe</code> → <code>ntoskrnl.exe</code> → <code>lsass.exe</code>.</li>
+        <li><strong>Linux:</strong> GRUB2 → Kernel <code>vmlinuz</code> + <code>initramfs</code> → PID 1 (<code>systemd</code>) → montaje <code>/etc/fstab</code>.</li>
+        <li><strong>macOS:</strong> BootROM → <code>boot.efi</code> → Kernel XNU → <code>launchd</code> → volúmenes APFS.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Análisis Forense de Sistemas de Archivos (NTFS y ext4)</h2>
+    <span class="slide-number">DIAPOSITIVA 03 / 04</span>
+  </div>
+  <div class="grid-2">
+    <div class="tech-card">
+      <h4>NTFS (Windows) · Master File Table ($MFT)</h4>
+      <p>Cada archivo/carpeta posee un registro de 1024 bytes con atributos clave:</p>
+      <ul>
+        <li><code>$STANDARD_INFORMATION (0x10)</code>: Marcas de tiempo MACB (Modified, Accessed, Created, Born).</li>
+        <li><code>$FILE_NAME (0x30)</code>: Nombre y marcas temporales difíciles de alterar por malware.</li>
+        <li><code>$DATA (0x80)</code>: Contenido residente (si &lt; ~700B) o punteros a clústeres no residentes.</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <h4>ext4 (Linux) · Superbloque e Inodos</h4>
+      <ul>
+        <li><strong>Superbloque:</strong> Tamaño total, número de inodos y estado de montaje (con copias redundantes).</li>
+        <li><strong>Tabla de Inodos:</strong> Metadatos (propietario, permisos, tiempos) y 15 punteros (12 directos, 1 indirecto simple, 1 doble, 1 triple).</li>
+        <li><strong>Slack Space vs. Unallocated:</strong> <em>Slack space</em> es el remanente del último clúster; <em>unallocated</em> son sectores libres donde actúa el <em>carving</em>.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="slide-header">
+    <h2>Codificación, Endianness y Números Mágicos (Magic Numbers)</h2>
+    <span class="slide-number">DIAPOSITIVA 04 / 04</span>
+  </div>
+  <p><strong>Endianness:</strong> Arquitecturas x86/x64 usan <em>Little-Endian</em> (<code>0x12345678</code> se guarda como <code>78 56 34 12</code>). Las herramientas forenses identifican archivos reales leyendo sus <strong>Magic Numbers</strong> en el offset <code>0x00</code>:</p>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo de Archivo</th>
+          <th>Extensión</th>
+          <th>Firma Hexadecimal Inicial (Magic Number)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Imagen JPEG</td><td><code>.jpg, .jpeg</code></td><td><code>FF D8 FF E0</code> / <code>FF D8 FF E1</code></td></tr>
+        <tr><td>Documento PDF</td><td><code>.pdf</code></td><td><code>25 50 44 46</code> (<code>%PDF</code>)</td></tr>
+        <tr><td>Ejecutable Windows</td><td><code>.exe, .dll</code></td><td><code>4D 5A</code> (<code>MZ</code>)</td></tr>
+        <tr><td>Contenedor ZIP / Office</td><td><code>.zip, .docx, .xlsx</code></td><td><code>50 4B 03 04</code> (<code>PK..</code>)</td></tr>
+        <tr><td>Imagen PNG</td><td><code>.png</code></td><td><code>89 50 4E 47 0D 0A 1A 0A</code></td></tr>
+        <tr><td>Imagen Forense EnCase</td><td><code>.E01</code></td><td><code>45 56 46 09 0D 0A 00 00</code> (<code>EVF..</code>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+        </div>
+        <div class="slide-dots" id="slideDots"></div>
+      </section>
+
+      <section class="video-section">
+        <div class="section-heading">▶ Videografía de Apoyo y Demostraciones Forenses (YouTube)</div>
+        <p class="section-sub">Material audiovisual integrado conforme al programa de estudios para reforzar procedimientos técnicos y periciales.</p>
+        <div class="video-grid">
+          
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/Thadn0qPbMQ" title="Sistemas de Archivos y Evidencia" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Estructura de Almacenamiento y Preservación de Evidencia</h4>
+      <p>Fundamentos técnicos para el examen de soportes de almacenamiento y recuperación de información.</p>
+    </div>
+    <a class="yt-external" href="https://youtu.be/Thadn0qPbMQ?si=gJIwHDzEzH5fhzlI" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+<div class="video-card">
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/8m8wP7yZ0X4" title="Análisis de Magic Numbers y Autopsy" allowfullscreen></iframe>
+  </div>
+  <div class="video-info">
+    <div>
+      <h4>Análisis Forense de Sistemas de Archivos NTFS y Magic Numbers</h4>
+      <p>Inspección de la Tabla Maestra de Archivos ($MFT), espacio no asignado y firmas hexadecimales con Autopsy.</p>
+    </div>
+    <a class="yt-external" href="https://www.youtube.com/watch?v=8m8wP7yZ0X4" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+  </div>
+</div>
+
+        </div>
+      </section>
+
+      <section class="bottom-tri-section">
+        <div class="tri-header">
+          <h2>⚡ Evaluación y Transferencia del Aprendizaje</h2>
+        </div>
+        <div class="tri-grid">
+          <article class="tri-card clase">
+            <div>
+              <span class="tri-badge">01 · Actividades de Clase (Aula)</span>
+              
+<h3>Taller de Inspección Hexadecimal</h3>
+<p>Análisis estructural de encabezados y particiones en aula:</p>
+<ul>
+  <li>Identificar los 446 bytes de código de arranque, la tabla de particiones y la firma <code>0x55AA</code> en un sector MBR.</li>
+  <li>Comparar marcas de tiempo <code>$STANDARD_INFORMATION</code> vs. <code>$FILE_NAME</code> en registros de la MFT para detectar alteraciones.</li>
+</ul>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Estudio de Caso</span>
+              <span>Dimensión Conceptual</span>
+            </div>
+          </article>
+
+          <article class="tri-card practica">
+            <div>
+              <span class="tri-badge">02 · Actividades de Práctica (Lab)</span>
+              
+<h3>Lab 2.1: Recuperación de Archivos y Análisis de Firmas</h3>
+<p>En entorno de laboratorio con <strong>Autopsy / The Sleuth Kit (TSK)</strong>:</p>
+<ol>
+  <li>Cargar una imagen de sistema de archivos NTFS y ext4 con archivos eliminados.</li>
+  <li>Localizar el <em>Slack Space</em> y el espacio no asignado (<em>Unallocated Space</em>).</li>
+  <li>Detectar archivos con extensión falsificada mediante alertas de discrepancia de <strong>Magic Numbers</strong>.</li>
+</ol>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Instrumento: Rúbrica / Cotejo</span>
+              <span>Saber Hacer</span>
+            </div>
+          </article>
+
+          <article class="tri-card examen">
+            <div>
+              <span class="tri-badge">03 · Examen y Autoevaluación</span>
+              
+<h3>Evaluación Rápida: Almacenamiento</h3>
+<div class="quiz-item">
+  <div class="quiz-q">1. ¿Qué firma hexadecimal identifica el encabezado de un documento PDF real?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u21_1" value="a"> 4D 5A (MZ)</label>
+    <label><input type="radio" name="q_u21_1" value="b"> 25 50 44 46 (%PDF)</label>
+  </div>
+</div>
+<div class="quiz-item">
+  <div class="quiz-q">2. ¿Cuál es el tamaño de cada registro en la Tabla Maestra de Archivos ($MFT) de NTFS?</div>
+  <div class="quiz-options">
+    <label><input type="radio" name="q_u21_2" value="a"> 1024 bytes</label>
+    <label><input type="radio" name="q_u21_2" value="b"> 512 bytes</label>
+  </div>
+</div>
+<button class="quiz-btn" onclick="evaluateQuiz(this, ['b', 'a'])">Calificar Tema 2.1</button>
+<div class="quiz-result"></div>
+
+            </div>
+            <div class="tri-footer-meta">
+              <span>Validación de Competencia</span>
+              <span>DGUTyP E-IFOR-3</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>Programa Educativo:</strong> Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital · Clave E-IFOR-3</div>
+      <div>Vigente a partir de Septiembre de 2024 · Dirección General de Universidades Tecnológicas y Politécnicas (DGUTyP)</div>
+    </footer>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('slideDots');
+    const counterEl = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    function initSlides() {
+      if (!slides.length) return;
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Ir a diapositiva ' + (idx + 1));
+        dot.onclick = () => goToSlide(idx);
+        dotsContainer.appendChild(dot);
+      });
+      updateSlideUI();
+    }
+
+    function changeSlide(dir) {
+      goToSlide(currentSlide + dir);
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      updateSlideUI();
+    }
+
+    function updateSlideUI() {
+      counterEl.textContent = (currentSlide + 1) + ' / ' + slides.length;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function evaluateQuiz(btn, correctAnswers) {
+      const card = btn.closest('.tri-card');
+      const questions = card.querySelectorAll('.quiz-item');
+      let score = 0;
+      questions.forEach((q, idx) => {
+        const selected = q.querySelector('input[type="radio"]:checked');
+        if (selected && selected.value === correctAnswers[idx]) {
+          score++;
+          q.style.borderColor = '#10b981';
+        } else {
+          q.style.borderColor = '#ef4444';
+        }
+      });
+      const res = card.querySelector('.quiz-result');
+      res.textContent = `Resultado: ${score} de ${questions.length} reactivos correctos (${Math.round((score/questions.length)*100)}%).`;
+    }
+
+    initSlides();
+  </script>
+</body>
+</html>
